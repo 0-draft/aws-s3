@@ -1,3 +1,5 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/s3-atlas-dark.png"><img alt="" src="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/s3-atlas-light.png" width="96"></picture>
+
 # S3 Atlas
 
 Amazon S3 を、水面から海底まで。仕組み、料金、セキュリティ、必要なコマンドのすべて、そして業界での立ち位置までを一つにまとめた地図帳です。

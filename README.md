@@ -1,3 +1,5 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/s3-atlas-dark.png"><img alt="" src="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/s3-atlas-light.png" width="96"></picture>
+
 # S3 Atlas
 
 Everything about Amazon S3, from the surface to the seabed: how it works, what it costs, how to secure it, every command you will need, and where it stands against the rest of the industry.
