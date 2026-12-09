@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/s3-atlas-dark.png"><img alt="" src="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/s3-atlas-light.png" width="96"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/aws-s3-dark.png"><img alt="" src="https://raw.githubusercontent.com/0-draft/.github/main/images/marks/aws-s3-light.png" width="96"></picture>
 
 # S3 Atlas
 
