@@ -2,7 +2,7 @@
 
 _Last verified: 2026-10-03_
 
-This chapter is the entry point to s3-atlas. It covers what S3 (Amazon Simple Storage Service) is, what shape it has, how it works, and how far it scales. Individual features (storage classes, security, pricing, and so on) are covered in depth in later chapters.
+This chapter is the entry point to S3 Atlas. It covers what S3 (Amazon Simple Storage Service) is, what shape it has, how it works, and how far it scales. Individual features (storage classes, security, pricing, and so on) are covered in depth in later chapters.
 
 Numbers here were primarily checked against official AWS documentation, the AWS News Blog, What's New posts, or published papers. Numbers that rely on secondary sources (such as interview articles) are labelled "secondary source", and anything that could not be confirmed in a primary source is marked "unverified".
 

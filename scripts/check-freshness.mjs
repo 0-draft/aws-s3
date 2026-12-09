@@ -28,7 +28,7 @@ const decode = (s) =>
     .replace(/&#39;/g, "'");
 
 async function announcements() {
-  const res = await fetch(FEED, { headers: { 'user-agent': 's3-atlas-freshness' } });
+  const res = await fetch(FEED, { headers: { 'user-agent': 'aws-s3-freshness' } });
   if (!res.ok) throw new Error(`feed returned ${res.status}`);
   const xml = await res.text();
   return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map(([, item]) => {

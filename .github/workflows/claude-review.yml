@@ -87,7 +87,7 @@ jobs:
             REPO: ${{ github.repository }}
             PR: ${{ github.event.pull_request.number }}
 
-            This repository (0-draft/s3-atlas): Everything about Amazon S3 — deep research docs, command cookbook, competitor and market analysis, and an interactive visual atlas (EN/JA).
+            This repository (0-draft/aws-s3): Everything about Amazon S3 — deep research docs, command cookbook, competitor and market analysis, and an interactive visual atlas (EN/JA).
 
             Before reviewing, read whatever this repository says about itself: CLAUDE.md,
             AGENTS.md, CONTRIBUTING.md, README.md (and README.ja.md if present), and the

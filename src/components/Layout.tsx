@@ -102,7 +102,7 @@ export function Layout() {
         <div className="wrap">
           <p style={{ maxWidth: '70ch' }}>{t(UI.footerNote)}</p>
           <p>
-            <a href="https://github.com/0-draft/s3-atlas">github.com/0-draft/s3-atlas</a>
+            <a href="https://github.com/0-draft/aws-s3">github.com/0-draft/aws-s3</a>
           </p>
         </div>
       </footer>

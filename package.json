@@ -1,5 +1,5 @@
 {
-  "name": "s3-atlas",
+  "name": "aws-s3",
   "private": true,
   "version": "0.1.0",
   "type": "module",
