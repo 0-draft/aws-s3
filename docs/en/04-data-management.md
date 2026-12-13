@@ -303,6 +303,8 @@ Prerequisites:
 4. To replicate SSE-KMS objects, enable `SseKmsEncryptedObjects` in the rule and grant KMS permissions to the role.
 5. If the source has Object Lock enabled, the destination must also have Object Lock enabled.
 
+Since 2026-11-18 a rule can exclude prefixes or tagged objects, and Multi-Region key resolution encrypts each replica with the matching KMS Multi-Region key in the destination Region. A shared bucket where each tenant has its own Multi-Region key can then replicate with one rule.
+
 ### 4.2 What is and is not replicated
 
 | Item                                                    | Default                                             | Notes                                                                                   |

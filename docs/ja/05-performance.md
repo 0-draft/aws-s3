@@ -181,6 +181,8 @@ s3 = boto3.client("s3", config=cfg)
 | ListMultipartUploads 1 回の最大返却数 | 1,000                                 |
 | 推奨                                  | 100 MB を超えたらマルチパートを検討   |
 
+2026-11-29 から、各パートは届いた時点で `GetPart` で読める (パート全体またはバイト範囲)。`CompleteMultipartUpload` を待たない。`s3:MultipartUpload:PartUploaded` イベントで読めるようになったパートを通知できるので、アップロードと後段の処理を並行させられる。general purpose バケットのみ。
+
 計算: 10,000 パート × 5 GiB = 48.8 TiB。つまり 50 TB 級のオブジェクトを作るには **パートサイズをほぼ最大の 5 GiB** にする必要がある。
 
 ### 3.2 フロー

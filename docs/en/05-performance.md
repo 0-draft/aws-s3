@@ -181,6 +181,8 @@ In December 2025 (re:Invent 2025), the **maximum object size was raised from 5 T
 | Max returned per ListMultipartUploads call | 1,000                                      |
 | Recommendation                             | Consider multipart for objects over 100 MB |
 
+Since 2026-11-29 each part is readable with `GetPart` (whole part or a byte range) as soon as it lands, before `CompleteMultipartUpload`. An `s3:MultipartUpload:PartUploaded` event tells consumers when a part is ready, so processing can run in parallel with the upload. General purpose buckets only.
+
 Calculation: 10,000 parts × 5 GiB = 48.8 TiB. So creating a 50 TB-class object requires a **part size near the 5 GiB maximum**.
 
 ### 3.2 Flow

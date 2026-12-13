@@ -394,6 +394,7 @@ Security bulletin AWS-2025-032 (CVE-2025-14759 to 14764), published on 2025-12-1
 - S3 endpoints offer HTTPS (TLS), and AWS has announced a policy of TLS 1.2 as the minimum version across all services (FIPS endpoints in 2021, with TLS 1.0/1.1 progressively retired on other endpoints).
 - Even so, an endpoint may still accept plain HTTP access, so the standard practice is to Deny `aws:SecureTransport = false` in the bucket policy (Security Hub S3.5).
 - To require a newer TLS version, use the `s3:TlsVersion` condition key (Deny below 1.2 or 1.3 with `NumericLessThan`). Control Tower also has an RCP control that requires TLS 1.3 or later (CT.S3.PV.3).
+- Post-quantum key exchange (ML-KEM hybrid) is negotiated automatically when the client supports it, on regional S3, S3 Tables, and Express One Zone endpoints, and since 2026-11 on S3 Vectors and PrivateLink interface endpoints too. Since 2026-11-17 CloudTrail records the negotiated algorithm in `tlsDetails.keyExchange` (for example `X25519MLKEM768` or `x25519`), so you can find the clients and principals still on classical key exchange.
 
 ## 6. Access Points / Multi-Region Access Points / Access Grants
 
@@ -444,6 +445,8 @@ An MRAP groups buckets in multiple Regions behind a single global endpoint (`xxx
 ### 6.4 S3 Access Grants
 
 Introduced in 2023-11. Grants READ / WRITE / READWRITE on S3 prefixes to IAM Identity Center users and groups (corporate directories such as Entra ID / Okta) or to IAM principals.
+
+Since 2026-11-10, `ListCallerAccessGrants` and `GetDataAccess` accept `InstanceScope=ALL`: one call covers your own instance and every instance shared with you through AWS RAM, and `GetDataAccess` routes the request to the account that owns the matching grant.
 
 ```mermaid
 sequenceDiagram

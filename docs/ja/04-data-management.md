@@ -303,6 +303,8 @@ aws s3api get-bucket-lifecycle-configuration --bucket amzn-s3-demo-bucket
 4. SSE-KMS オブジェクトを複製するならルールで `SseKmsEncryptedObjects` を有効化し、ロールに KMS 権限。
 5. Object Lock 有効のソースは、宛先も Object Lock 有効が必要。
 
+2026-11-18 から、ルールでプレフィックスやタグ付きオブジェクトを除外でき、Multi-Region キー解決を使うと各レプリカを宛先リージョンの対応する KMS Multi-Region キーで暗号化できる。テナントごとに Multi-Region キーを持つ共有バケットでも 1 ルールで済む。
+
 ### 4.2 何が複製され、何が複製されないか
 
 | 対象                                        | 既定                                      | 備考                                                                      |

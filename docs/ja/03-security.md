@@ -394,6 +394,7 @@ Amazon S3 Encryption Client (Java / Python / Go / .NET / C++ 等) を使い、�
 - S3 のエンドポイントは HTTPS (TLS) を提供し、AWS は全サービスで TLS 1.2 を最低バージョンとする方針を公表している (FIPS エンドポイントは 2021 年、その他エンドポイントも順次 TLS 1.0/1.1 を廃止)。
 - それでも「HTTP (平文) でのアクセス」自体はエンドポイントが受け付けうるため、バケットポリシーで `aws:SecureTransport = false` を Deny するのが定石 (Security Hub の S3.5)。
 - より新しい TLS を要求したい場合は `s3:TlsVersion` 条件キーを使う (`NumericLessThan` で 1.2 や 1.3 未満を Deny)。Control Tower には「TLS 1.3 以上を要求する」RCP コントロール (CT.S3.PV.3) もある。
+- ポスト量子の鍵交換 (ML-KEM のハイブリッド) は、クライアントが対応していれば自動で使われる。対象はリージョンの S3、S3 Tables、Express One Zone のエンドポイントで、2026-11 からは S3 Vectors と PrivateLink のインターフェイスエンドポイントも加わった。2026-11-17 からは CloudTrail の `tlsDetails.keyExchange` に交渉された方式 (`X25519MLKEM768` や `x25519` など) が記録されるので、古い鍵交換のままのクライアントやプリンシパルを洗い出せる。
 
 ## 6. Access Points / Multi-Region Access Points / Access Grants
 
@@ -444,6 +445,8 @@ aws s3control create-access-point \
 ### 6.4 S3 Access Grants
 
 2023-11 に登場。IAM Identity Center (企業ディレクトリ: Entra ID / Okta 等) のユーザー・グループや IAM プリンシパルに対し、S3 のプレフィックス単位で READ / WRITE / READWRITE を付与する。
+
+2026-11-10 から `ListCallerAccessGrants` と `GetDataAccess` に `InstanceScope=ALL` を指定できる。自分のインスタンスと AWS RAM で共有されたすべてのインスタンスを 1 回で引け、`GetDataAccess` は該当する grant を持つアカウントへリクエストを回す。
 
 ```mermaid
 sequenceDiagram
