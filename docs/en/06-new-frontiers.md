@@ -45,6 +45,12 @@ timeline
             : S3 Tables supports all Iceberg V3 data types
             : Express One Zone in 15 Regions total
     2026-10 : Table bucket quota 100 per Region
+    2026-11 : 11,000 GET/HEAD per second per prefix
+            : S3 Vectors hybrid search
+            : Intelligent-Tiering as a bucket's default storage class
+            : S3 Tables PutRows streaming ingestion
+            : GetPart for multipart uploads in progress
+    2026-12 : 100,000 tables per table bucket
 ```
 
 ## 1. Why S3 is becoming a database, a lakehouse, and an AI platform
@@ -163,16 +169,16 @@ flowchart TB
     DUCK[DuckDB / PyIceberg / Trino] --> IRC
 ```
 
-| Concept           | Description                                                                                                                                                                                |
-| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Table bucket      | A new bucket type. ARN is `arn:aws:s3tables:...:bucket/<name>`. Default of 100 per Region from 2026-10 (previously 10); up to 1 million tables per Region                                  |
-| Namespace         | Logical grouping of tables (equivalent to an Iceberg namespace / database)                                                                                                                 |
-| Table             | An Iceberg table. As an IAM resource, permissions can be granted per table                                                                                                                 |
-| Maintenance       | `icebergCompaction` (strategy: `auto` / `binpack` / `sort` / `z-order`, target file size), `icebergSnapshotManagement` (minimum snapshots to keep, maximum age), unreferenced file removal |
-| Record expiration | Setting that automatically expires records older than a given number of days (`put-table-record-expiration-configuration`)                                                                 |
-| Storage class     | `STANDARD` or `INTELLIGENT_TIERING` (from 2025-12)                                                                                                                                         |
-| Replication       | Read-only replicas across Regions / accounts (from 2025-12)                                                                                                                                |
-| Encryption        | SSE-S3 / SSE-KMS (per bucket or per table)                                                                                                                                                 |
+| Concept           | Description                                                                                                                                                                                                                           |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Table bucket      | A new bucket type. ARN is `arn:aws:s3tables:...:bucket/<name>`. Default of 100 per Region from 2026-10 (previously 10); up to 100,000 tables per table bucket from 2026-12 (previously 10,000), so up to 10 million tables per Region |
+| Namespace         | Logical grouping of tables (equivalent to an Iceberg namespace / database)                                                                                                                                                            |
+| Table             | An Iceberg table. As an IAM resource, permissions can be granted per table                                                                                                                                                            |
+| Maintenance       | `icebergCompaction` (strategy: `auto` / `binpack` / `sort` / `z-order`, target file size), `icebergSnapshotManagement` (minimum snapshots to keep, maximum age), unreferenced file removal                                            |
+| Record expiration | Setting that automatically expires records older than a given number of days (`put-table-record-expiration-configuration`)                                                                                                            |
+| Storage class     | `STANDARD` or `INTELLIGENT_TIERING` (from 2025-12)                                                                                                                                                                                    |
+| Replication       | Read-only replicas across Regions / accounts (from 2025-12)                                                                                                                                                                           |
+| Encryption        | SSE-S3 / SSE-KMS (per bucket or per table)                                                                                                                                                                                            |
 
 Default snapshot management: "keep at least 1 snapshot, expire those older than 120 hours (5 days)" (per the AWS Big Data Blog).
 
@@ -247,20 +253,22 @@ aws s3tables put-table-bucket-storage-class \
 
 ### 3.5 Chronology (S3 Tables)
 
-| When          | Event                                                                                                                                  |
-| ------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| 2024-12       | Announced (starting in us-east-1 / us-east-2 / us-west-2). Glue integration in preview                                                 |
-| 2025-01 to 06 | Region expansion: from 3 to 32 Regions (8 on 2025-01-17, 11 on 03-04, 14 on 03-21, 15 on 03-31, 19 on 04-08, 30 on 05-07, 32 on 06-25) |
-| 2025-03       | Integration with SageMaker Lakehouse / AWS analytics services (Glue Data Catalog) GA (2025-03-13)                                      |
-| 2025-07       | Compaction charges cut by up to 90% (effective 2025-07-01)                                                                             |
-| 2025-09       | Table preview in the S3 console                                                                                                        |
-| 2025-12       | Intelligent-Tiering storage class, table replication                                                                                   |
-| 2026-02       | Available in GovCloud (US)                                                                                                             |
-| 2026-05       | Available in Taipei and New Zealand                                                                                                    |
-| 2026-06       | S3 server access logs can be delivered to S3 Tables                                                                                    |
-| 2026-07       | Iceberg V3 Variant type                                                                                                                |
-| 2026-09       | All Iceberg V3 data types (geometry, geography, unknown, nanosecond timestamp, column default values)                                  |
-| 2026-10       | Table bucket quota raised from 10 to 100 per Region                                                                                    |
+| When          | Event                                                                                                                                                                                                                     |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2024-12       | Announced (starting in us-east-1 / us-east-2 / us-west-2). Glue integration in preview                                                                                                                                    |
+| 2025-01 to 06 | Region expansion: from 3 to 32 Regions (8 on 2025-01-17, 11 on 03-04, 14 on 03-21, 15 on 03-31, 19 on 04-08, 30 on 05-07, 32 on 06-25)                                                                                    |
+| 2025-03       | Integration with SageMaker Lakehouse / AWS analytics services (Glue Data Catalog) GA (2025-03-13)                                                                                                                         |
+| 2025-07       | Compaction charges cut by up to 90% (effective 2025-07-01)                                                                                                                                                                |
+| 2025-09       | Table preview in the S3 console                                                                                                                                                                                           |
+| 2025-12       | Intelligent-Tiering storage class, table replication                                                                                                                                                                      |
+| 2026-02       | Available in GovCloud (US)                                                                                                                                                                                                |
+| 2026-05       | Available in Taipei and New Zealand                                                                                                                                                                                       |
+| 2026-06       | S3 server access logs can be delivered to S3 Tables                                                                                                                                                                       |
+| 2026-07       | Iceberg V3 Variant type                                                                                                                                                                                                   |
+| 2026-09       | All Iceberg V3 data types (geometry, geography, unknown, nanosecond timestamp, column default values)                                                                                                                     |
+| 2026-10       | Table bucket quota raised from 10 to 100 per Region                                                                                                                                                                       |
+| 2026-11       | A replica can be promoted to a writable table (11-19). Storage Lens metrics for S3 Tables (11-29). `PutRows` streaming ingestion: JSON or Avro rows written straight into a table and queryable in about a minute (11-29) |
+| 2026-12       | Aurora PostgreSQL to S3 Tables integration in preview (12-02). Up to 100,000 tables per table bucket, CloudWatch metrics for table replication (12-08)                                                                    |
 
 Intelligent-Tiering tiers: after 30 consecutive days without access, data moves to Infrequent Access (40% cheaper than Frequent); after 90 days, to Archive Instant Access (68% cheaper; relative to Frequent Access per AWS What's New wording).
 
@@ -310,7 +318,7 @@ WHERE record_type = 'DELETE'
 
 (The exact form of the catalog, namespace, and table names varies by environment, so check them in the Glue console.)
 
-Pricing (us-east-1): journal updates $0.30 per million updates, live inventory backfill $0.30 per million. Journal charges were cut by 33% in 2025-07.
+Pricing (us-east-1): journal updates $0.30 per million updates, live inventory backfill $0.30 per million. Journal charges were cut by 33% in 2025-07. From 2026-12-01 the monthly fee that buckets over 1 billion objects paid for live inventory tables is gone.
 
 ### 4.2 Annotations (2026-06)
 
@@ -357,7 +365,7 @@ flowchart LR
     OS[OpenSearch Service<br/>high QPS / hybrid search] -. "Infrequently queried vectors in S3 Vectors<br/>hot ones in OpenSearch" .- VB
 ```
 
-### 5.2 Limits (User Guide, as of 2026-10)
+### 5.2 Limits (User Guide, as of 2026-12)
 
 | Item                                                 | Limit                                                                           |
 | ---------------------------------------------------- | ------------------------------------------------------------------------------- |
@@ -367,7 +375,8 @@ flowchart LR
 | Dimensions                                           | 1-4,096                                                                         |
 | Data type                                            | `float32`                                                                       |
 | Distance                                             | `cosine` / `euclidean`                                                          |
-| Total metadata / vector                              | 40 KB (of which 2 KB filterable)                                                |
+| Total metadata / vector                              | 100 KB on ENHANCED indexes, 40 KB on CLASSIC                                    |
+| Filterable metadata / vector                         | 40 KB on ENHANCED indexes (2 KB until 2026-11), 2 KB on CLASSIC                 |
 | Metadata keys / vector                               | 50                                                                              |
 | Non-filterable keys / index                          | 10 (fixed at creation)                                                          |
 | PutVectors + DeleteVectors requests / second / index | 1,000                                                                           |
@@ -376,6 +385,8 @@ flowchart LR
 | Per GetVectors call                                  | 100                                                                             |
 | QueryVectors topK                                    | **Up to 10,000** (raised in 2026-06; results are paginated, up to 100 per page) |
 | Filter conditions / query on ENHANCED indexes        | 100                                                                             |
+| Full-text searchable metadata keys / index           | 10                                                                              |
+| Query text per `queryTexts` entry                    | 1,024 characters                                                                |
 | Request payload                                      | 20 MiB                                                                          |
 
 Performance: under 1 second for infrequent queries, around 100 ms for frequent ones (GA announcement). For sustained hundreds to thousands of QPS, OpenSearch is the better fit.
@@ -390,6 +401,8 @@ Performance: under 1 second for infrequent queries, around 100 ms for frequent o
 | `ENHANCED` | Applies filters **before** vector search | Returns up to 5x more matches with selective filters (better recall). Also supports the `$startsWith` operator |
 
 According to the CLI help (v2.37.7), `CLASSIC` can be specified **only for indexes in vector buckets created before 2026-09-30**. Existing indexes can be switched to ENHANCED in place with `update-index-mode`, and before switching you can compare per query with `query-vectors --query-mode`.
+
+**Hybrid search (2026-11-16)**: a metadata field can be indexed for full-text search with BM25. Send query text with the query vector in one `QueryVectors` call and S3 Vectors runs both searches and merges them with Reciprocal Rank Fusion into one top-K list. A language-agnostic analyzer is the default; a language-specific one can be chosen. Since 2026-12-11, vector buckets can also deliver server access logs in the same format as general purpose buckets, and query records show whether the request carried a vector, query text, or a filter.
 
 ### 5.4 CLI
 
@@ -536,20 +549,22 @@ If another operation runs concurrently, you may get `409 ConditionalRequestConfl
 | FSx for NetApp ONTAP integration with S3 | ONTAP data usable from analytics and ML services via the S3 API                          |
 | Security                                 | ABAC (2025-11), organization-wide BPA, advance notice of SSE-C being disabled            |
 
-## 9. S3 in 2026 (through October)
+## 9. S3 in 2026 (through mid-December)
 
-| Month | Announcements                                                                                                                                     |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 01    | Storage Lens in GovCloud (US)                                                                                                                     |
-| 02    | Source Region information in server access logs, S3 Tables in GovCloud                                                                            |
-| 03    | Account regional namespaces, lifecycle pause on replication failure                                                                               |
-| 04    | **S3 Files**, mounting S3 Files from Lambda, 5 new checksums, SSE-C disabled by default, S3 Inventory for Express One Zone                        |
-| 05    | S3 Tables in Taipei and New Zealand                                                                                                               |
-| 06    | **Annotations**, access logs to CloudWatch Logs / S3 Tables, S3 Vectors topK up to 10,000, S3 Vectors query charges cut up to 80%                 |
-| 07    | S3 Tables Variant type, 30-day minimum for IA transitions removed, system-generated tags in event notifications                                   |
-| 08    | DuckLabs becomes an AWS subsidiary (announced in Warfield's post)                                                                                 |
-| 09    | S3 Vectors metadata pre-filtering (ENHANCED), S3 Tables supports all Iceberg V3 types, Express One Zone in 7 more Regions, S3 Files on ECS on EC2 |
-| 10    | Table bucket quota 100 per Region                                                                                                                 |
+| Month | Announcements                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 01    | Storage Lens in GovCloud (US)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| 02    | Source Region information in server access logs, S3 Tables in GovCloud                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| 03    | Account regional namespaces, lifecycle pause on replication failure                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| 04    | **S3 Files**, mounting S3 Files from Lambda, 5 new checksums, SSE-C disabled by default, S3 Inventory for Express One Zone                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| 05    | S3 Tables in Taipei and New Zealand                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| 06    | **Annotations**, access logs to CloudWatch Logs / S3 Tables, S3 Vectors topK up to 10,000, S3 Vectors query charges cut up to 80%                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| 07    | S3 Tables Variant type, 30-day minimum for IA transitions removed, system-generated tags in event notifications                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| 08    | DuckLabs becomes an AWS subsidiary (announced in Warfield's post)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| 09    | S3 Vectors metadata pre-filtering (ENHANCED), S3 Tables supports all Iceberg V3 types, Express One Zone in 7 more Regions, S3 Files on ECS on EC2                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| 10    | Table bucket quota 100 per Region                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| 11    | Access Grants listing across accounts, S3 Vectors hybrid search, prefix-level split cost allocation, PQ-TLS key exchange in CloudTrail and on S3 Vectors / PrivateLink endpoints, replication exclusions and Multi-Region key resolution, S3 Tables replica promotion, **11,000 GET/HEAD per second per prefix**, 40 KB filterable metadata in S3 Vectors, server-side copy between S3 and FSx through access points, **Intelligent-Tiering as default storage class**, S3 Tables `PutRows`, `GetPart`, S3 Metadata live inventory fee removed, S3 Files mounts from agents outside the VPC |
+| 12    | Aurora PostgreSQL to S3 Tables (preview), 100,000 tables per table bucket, S3 Tables replication metrics, S3 Vectors server access logging                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 
 (This aims to be comprehensive, but not every What's New entry was checked systematically. Some may be missing.)
 
@@ -640,6 +655,17 @@ flowchart TB
 - [S3 Tables Variant data type (2026-07)](https://aws.amazon.com/about-aws/whats-new/2026/07/amazon-s3-tables-variant-iceberg-v3/)
 - [S3 Tables all Iceberg V3 data types (2026-09)](https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-s3-tables-iceberg-v3-data-types/)
 - [S3 Tables up to 100 table buckets per Region (2026-10)](https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-s3-tables-table-bucket-increase/)
+- [S3 Tables replicas can be promoted to writable tables (2026-11)](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-replication-writable-tables/)
+- [S3 Tables PutRows streaming ingestion (2026-11)](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-direct-streaming-ingestion/)
+- [Storage Lens metrics for S3 Tables (2026-11)](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-storage-lens-supports-s3-tables-metrics/)
+- [Aurora PostgreSQL integration with S3 Tables, preview (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-s3-tables-preview/)
+- [S3 Tables up to 100,000 tables per table bucket (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/s3-tables-100k-per-bucket/)
+- [S3 Tables CloudWatch metrics for table replication (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/s3-tables-cloudwatch-metrics/)
+- [S3 Metadata removes the monthly fee for live inventory tables (2026-11)](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-metadata-removes-monthly-fee-live-inventory-tables/)
+- [S3 Vectors hybrid search (2026-11)](https://aws.amazon.com/about-aws/whats-new/2026/11/s3-vectors-hybrid-search/)
+- [S3 Vectors 40 KB filterable metadata per vector (2026-11)](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-vectors-raises-filterable-metadata-40kb-per-vector/)
+- [S3 Vectors server access logging (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-vectors-server-access-logging/)
+- [S3 Files mounts from agents outside your VPC (2026-11)](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-files-mount-agents-outside-vpc/)
 - [S3 Metadata supports existing objects (2025-07)](https://aws.amazon.com/about-aws/whats-new/2025/07/amazon-s3-metadata-existing-objects-reduces-price/)
 - [Amazon S3 adds annotations (2026-06)](https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-s3-annotations-business-context/)
 - [How Vanderbilt University scales digital archive discovery with Amazon S3 Metadata](https://aws.amazon.com/blogs/storage/how-vanderbilt-university-scales-digital-archive-discovery-with-s3-metadata/)
