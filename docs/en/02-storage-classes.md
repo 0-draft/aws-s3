@@ -161,7 +161,7 @@ Moving objects between classes with lifecycle rules is billed as **one transitio
 
 ### 5.1 S3 Standard (`STANDARD`)
 
-The default storage class. If in doubt, start here.
+The default storage class (unless the bucket default is set to Intelligent-Tiering). If in doubt, start here.
 
 - Millisecond latency, high throughput
 - No minimum storage duration, no minimum billable size, no retrieval fee. Delete any time, store objects of any size, and read as often as you like: you pay only storage and request charges
@@ -186,7 +186,7 @@ Cost example (from the FAQ): store 10 GB for 30 days, 1 million PUTs and 9 milli
 
 ### 5.3 S3 Intelligent-Tiering (`INTELLIGENT_TIERING`)
 
-A class for data whose access patterns are **unknown or changing**. It moves each object between access tiers automatically (launched 2018-11).
+A class for data whose access patterns are **unknown or changing**. It moves each object between access tiers automatically (launched 2018-11). Since 2026-11-29 a general purpose bucket can make it the default storage class: PUTs without a storage class header land in Intelligent-Tiering instead of Standard, while requests that name a class behave as before.
 
 ```mermaid
 stateDiagram-v2

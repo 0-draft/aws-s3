@@ -186,7 +186,7 @@ DELETE と CANCEL は無料。Glacier Flexible / Deep Archive の GET 料金は�
 
 ### 5.3 S3 Intelligent-Tiering (`INTELLIGENT_TIERING`)
 
-アクセスパターンが **不明・変動する** データ向けに、オブジェクト単位でアクセス層を自動移動するクラス (2018-11 登場)。
+アクセスパターンが **不明・変動する** データ向けに、オブジェクト単位でアクセス層を自動移動するクラス (2018-11 登場)。2026-11-29 からは general purpose バケットの既定ストレージクラスにでき、ストレージクラスを指定しない PUT は Standard ではなく Intelligent-Tiering に入る。クラスを明示したリクエストはこれまでどおり。
 
 ```mermaid
 stateDiagram-v2

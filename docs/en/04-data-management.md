@@ -642,7 +642,7 @@ S3 Metadata automatically captures object metadata from general purpose buckets 
 | Live inventory table (2025-07) | Optional | The latest state of every object and every version in the bucket. Enabling it backfills existing objects (at least 15 minutes; hours for large buckets)                                                | Usually within 1 hour                              |
 | Annotation table (2026-06)     | Optional | The latest state of object annotations (described later). One row = one annotation on one object version. Enabling it backfills existing annotations (minutes to hours, charged)                       | Usually within 1 hour after the backfill completes |
 
-In the initial release, the journal table was simply called the "metadata table". The 2025-07 expansion added support for existing objects (live inventory) and cut the journal price by 33%. Pricing is based on the number of journal records + live inventory backfill (per object) + a monthly fee for buckets with more than 1 billion objects.
+In the initial release, the journal table was simply called the "metadata table". The 2025-07 expansion added support for existing objects (live inventory) and cut the journal price by 33%. Pricing is based on the number of journal records + live inventory backfill (per object). Buckets with more than 1 billion objects also paid a monthly fee for the live inventory table until it was removed on 2026-12-01.
 
 ### 8.3 Choosing between Inventory, Storage Lens, and Metadata
 
