@@ -882,5 +882,161 @@
     },
     "category": "data",
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-s3-tables-table-bucket-increase"
+  },
+  {
+    "date": "2026-11-16",
+    "title": {
+      "en": "S3 Vectors hybrid search",
+      "ja": "S3 Vectors のハイブリッド検索"
+    },
+    "description": {
+      "en": "One QueryVectors call runs vector and BM25 full-text search and fuses them with Reciprocal Rank Fusion.",
+      "ja": "1 回の QueryVectors でベクトル検索と BM25 の全文検索を実行し、Reciprocal Rank Fusion で 1 つのランキングにまとめる。"
+    },
+    "category": "ai",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/s3-vectors-hybrid-search/"
+  },
+  {
+    "date": "2026-11-17",
+    "title": {
+      "en": "Prefix-level split cost allocation",
+      "ja": "プレフィックス単位のコスト配分"
+    },
+    "description": {
+      "en": "Storage Lens publishes prefix metrics to Billing and Cost Management, which splits a shared bucket's storage and request costs by prefix in the CUR.",
+      "ja": "Storage Lens がプレフィックス単位のメトリクスを Billing and Cost Management に送り、共有バケットのストレージ・リクエスト料金を CUR でプレフィックスごとに配分。"
+    },
+    "category": "pricing",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/s3-split-cost-allocation/"
+  },
+  {
+    "date": "2026-11-17",
+    "title": {
+      "en": "Post-quantum TLS key exchange in CloudTrail",
+      "ja": "ポスト量子 TLS の鍵交換を CloudTrail に記録"
+    },
+    "description": {
+      "en": "CloudTrail records the negotiated key exchange (for example X25519MLKEM768) in tlsDetails.keyExchange; PQ-TLS also reaches S3 Vectors and PrivateLink endpoints.",
+      "ja": "CloudTrail の tlsDetails.keyExchange に交渉された鍵交換 (X25519MLKEM768 など) を記録。PQ-TLS は S3 Vectors と PrivateLink エンドポイントにも拡大。"
+    },
+    "category": "security",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-post-quantum-tls-aws-cloudtrail/"
+  },
+  {
+    "date": "2026-11-18",
+    "title": {
+      "en": "Replication exclusions and Multi-Region key resolution",
+      "ja": "レプリケーションの除外指定と Multi-Region キー解決"
+    },
+    "description": {
+      "en": "One replication rule can skip prefixes or tagged objects and encrypt each replica with the matching KMS Multi-Region key in the destination Region.",
+      "ja": "1 つのルールでプレフィックスやタグ付きオブジェクトを除外でき、レプリカは宛先リージョンの対応する KMS Multi-Region キーで暗号化される。"
+    },
+    "category": "data",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-replication-exclusions-multi-region-key-resolution/"
+  },
+  {
+    "date": "2026-11-20",
+    "title": {
+      "en": "11,000 GET/HEAD per second per prefix",
+      "ja": "プレフィックスあたり毎秒 11,000 GET/HEAD"
+    },
+    "description": {
+      "en": "General purpose buckets support at least 11,000 GET/HEAD requests per second per partitioned prefix, up from 5,500.",
+      "ja": "general purpose バケットのパーティション化されたプレフィックスあたりの読み取りが、毎秒 5,500 から 11,000 以上に。"
+    },
+    "category": "performance",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-increases-read-request-rate/"
+  },
+  {
+    "date": "2026-11-20",
+    "title": {
+      "en": "40 KB filterable metadata in S3 Vectors",
+      "ja": "S3 Vectors のフィルタ可能メタデータが 40 KB に"
+    },
+    "description": {
+      "en": "Filterable metadata per vector rises from 2 KB to 40 KB for indexes in ENHANCED mode.",
+      "ja": "ベクトルあたりのフィルタ可能メタデータが 2 KB から 40 KB に (ENHANCED モードのインデックス)。"
+    },
+    "category": "ai",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-vectors-raises-filterable-metadata-40kb-per-vector/"
+  },
+  {
+    "date": "2026-11-29",
+    "title": {
+      "en": "Intelligent-Tiering as the default storage class",
+      "ja": "Intelligent-Tiering をバケットの既定ストレージクラスに"
+    },
+    "description": {
+      "en": "A general purpose bucket can store PUTs without a storage class header in Intelligent-Tiering instead of Standard.",
+      "ja": "ストレージクラス指定なしの PUT を Standard ではなく Intelligent-Tiering に置くよう、バケット単位で設定できるように。"
+    },
+    "category": "storage-class",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-intelligent-tiering-default-storage-class/"
+  },
+  {
+    "date": "2026-11-29",
+    "title": {
+      "en": "S3 Tables PutRows streaming ingestion",
+      "ja": "S3 Tables の PutRows によるストリーミング取り込み"
+    },
+    "description": {
+      "en": "PutRows writes JSON or Avro rows straight into an Iceberg table; rows are queryable in about a minute.",
+      "ja": "PutRows で JSON / Avro の行を Iceberg テーブルに直接書き込める。約 1 分でクエリ可能に。"
+    },
+    "category": "data",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-direct-streaming-ingestion/"
+  },
+  {
+    "date": "2026-11-29",
+    "title": {
+      "en": "GetPart reads multipart parts in progress",
+      "ja": "GetPart で途中のマルチパートを読める"
+    },
+    "description": {
+      "en": "Each part of a multipart upload is readable with GetPart as soon as it lands, with an s3:MultipartUpload:PartUploaded event.",
+      "ja": "マルチパートアップロードの各パートが届いた時点で GetPart で読める。s3:MultipartUpload:PartUploaded イベントで通知。"
+    },
+    "category": "data",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-supports-reading-parts-multipart-uploads/"
+  },
+  {
+    "date": "2026-11-29",
+    "title": {
+      "en": "S3 Metadata drops the live inventory monthly fee",
+      "ja": "S3 Metadata のライブインベントリ月額を撤廃"
+    },
+    "description": {
+      "en": "From 2026-12-01, buckets over 1 billion objects no longer pay a monthly fee for live inventory tables.",
+      "ja": "2026-12-01 から、10 億オブジェクト超のバケットのライブインベントリテーブル月額が無くなる。"
+    },
+    "category": "pricing",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-metadata-removes-monthly-fee-live-inventory-tables/"
+  },
+  {
+    "date": "2026-12-08",
+    "title": {
+      "en": "100,000 tables per table bucket",
+      "ja": "テーブルバケットあたり 100,000 テーブル"
+    },
+    "description": {
+      "en": "The per-bucket table quota rises from 10,000 to 100,000, up to 10 million tables per Region per account.",
+      "ja": "テーブルバケットあたりの上限が 10,000 から 100,000 に。リージョン・アカウントあたり最大 1,000 万テーブル。"
+    },
+    "category": "data",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/s3-tables-100k-per-bucket/"
+  },
+  {
+    "date": "2026-12-11",
+    "title": {
+      "en": "S3 Vectors server access logging",
+      "ja": "S3 Vectors のサーバーアクセスログ"
+    },
+    "description": {
+      "en": "Vector buckets deliver access logs in the general purpose bucket format, with fields showing whether a query used a vector, text, or a filter.",
+      "ja": "ベクトルバケットのリクエストを general purpose バケットと同じ形式のアクセスログに出力。クエリにベクトル・テキスト・フィルタが含まれたかも記録。"
+    },
+    "category": "security",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-vectors-server-access-logging/"
   }
 ]
