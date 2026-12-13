@@ -184,7 +184,7 @@ ListObjectsV2(prefix="photos/2026/", delimiter="/") の結果:
 
 ### 3.3 Prefix は性能の単位でもある
 
-general purpose バケットでは、**パーティション化された prefix あたり少なくとも 3,500 PUT/COPY/POST/DELETE req/s、5,500 GET/HEAD req/s** を処理できる。prefix 数に上限はないので、prefix を分散させれば水平にスケールする (例: 10 prefix に分ければ読み取り 55,000 req/s)。
+general purpose バケットでは、**パーティション化された prefix あたり少なくとも 3,500 PUT/COPY/POST/DELETE req/s、11,000 GET/HEAD req/s** を処理できる。prefix 数に上限はないので、prefix を分散させれば水平にスケールする (例: 10 prefix に分ければ読み取り 110,000 req/s)。
 
 負荷が急増すると S3 は自動で prefix を再パーティションするが、その最中は一時的に `503 Slow Down` が返る。クライアントは指数バックオフ付きリトライで吸収する前提。
 
@@ -608,7 +608,7 @@ S3 のストレージノード上で shard (データ片) を管理するキー�
 | 項目                     | 値                                          |
 | ------------------------ | ------------------------------------------- |
 | prefix あたり書き込み    | 少なくとも 3,500 PUT/COPY/POST/DELETE req/s |
-| prefix あたり読み取り    | 少なくとも 5,500 GET/HEAD req/s             |
+| prefix あたり読み取り    | 少なくとも 11,000 GET/HEAD req/s            |
 | prefix の数              | 無制限                                      |
 | Directory bucket あたり  | 最大 200 万 GET TPS / 20 万 PUT TPS         |
 | Glacier 復元リクエスト   | 1,000 TPS / アカウント                      |

@@ -1249,7 +1249,7 @@ On a local server, the machine's CPU becomes the bottleneck, so the gap between 
 ### What you learned
 
 - Per-connection bandwidth and latency do not change much. **Throughput scales with the number of parallel connections** (file-level parallelism for small files, part / Range parallelism for large ones)
-- S3 scales automatically from roughly 3,500 PUT / 5,500 GET requests per second per prefix. Sudden spikes can temporarily return `503 SlowDown`, so design on the assumption of retries with exponential backoff
+- S3 scales automatically from roughly 3,500 PUT / 11,000 GET requests per second per prefix. Sudden spikes can temporarily return `503 SlowDown`, so design on the assumption of retries with exponential backoff
 - For small objects, request charges dominate. Note that even uploading 2,000 files a few times incurs PUT charges
 - For large production transfers, AWS CRT-based transfers (`aws configure set default.s3.preferred_transfer_client crt`) and Mountpoint for Amazon S3 are also worth comparing
 

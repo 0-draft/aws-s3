@@ -36,11 +36,11 @@ Performance bottlenecks fall into four broad categories.
 
 ### 1.1 The official numbers
 
-The official AWS documentation (as of 2026-10) states:
+The official AWS documentation (as of 2026-12) states:
 
-- **Per partitioned prefix**, at least **3,500 PUT/COPY/POST/DELETE** and **5,500 GET/HEAD** requests per second
+- **Per partitioned prefix**, at least **3,500 PUT/COPY/POST/DELETE** and **11,000 GET/HEAD** requests per second (raised from 5,500 on 2026-11-20)
 - There is no limit on the number of prefixes in a bucket
-- Splitting across 10 prefixes lets reads scale to 55,000 req/s (official example)
+- Splitting across 10 prefixes lets reads scale to 110,000 req/s (10 × 11,000)
 - Scaling is **gradual**, not instantaneous. While scaling, S3 may return 503 Slow Down
 
 The key is what "prefix" means here. S3 has no concept of "folders." A key is just a string, and S3's internal index divides the key space into **lexicographic ranges** assigned to partitions. As traffic grows, S3 automatically **splits** partitions. The "partitioned prefix" in the documentation refers to this internal partition unit, which does not necessarily align with `/` delimiters.

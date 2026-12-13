@@ -274,7 +274,7 @@ aws configure set default.s3.multipart_chunksize 16MB
 
 ## 5. 503 SlowDown (throttling)
 
-S3 supports at least 3,500 PUT/COPY/POST/DELETE and 5,500 GET/HEAD requests per second per prefix, and scales automatically by splitting partitions as load grows. While a split is in progress, it can temporarily return 503 SlowDown.
+S3 supports at least 3,500 PUT/COPY/POST/DELETE and 11,000 GET/HEAD requests per second per prefix, and scales automatically by splitting partitions as load grows. While a split is in progress, it can temporarily return 503 SlowDown.
 
 ```mermaid
 flowchart LR

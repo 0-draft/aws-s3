@@ -427,13 +427,13 @@ Checklist:
 
 ### 10.3 Performance efficiency
 
-| Best practice                     | S3 implementation                                                                                                                             |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Spread request rates horizontally | 3,500 PUT/COPY/POST/DELETE and 5,500 GET/HEAD requests per second per prefix. There is no limit on the number of prefixes, so spread the load |
-| Parallelize large objects         | Multipart upload, range GETs, CRT-based SDK / Transfer Manager                                                                                |
-| Low latency                       | S3 Express One Zone, CloudFront caching                                                                                                       |
-| Long-distance transfer            | Transfer Acceleration                                                                                                                         |
-| Scale gradually                   | Ramp up gradually before a sharp traffic increase (gives S3 time to split internal partitions)                                                |
+| Best practice                     | S3 implementation                                                                                                                              |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spread request rates horizontally | 3,500 PUT/COPY/POST/DELETE and 11,000 GET/HEAD requests per second per prefix. There is no limit on the number of prefixes, so spread the load |
+| Parallelize large objects         | Multipart upload, range GETs, CRT-based SDK / Transfer Manager                                                                                 |
+| Low latency                       | S3 Express One Zone, CloudFront caching                                                                                                        |
+| Long-distance transfer            | Transfer Acceleration                                                                                                                          |
+| Scale gradually                   | Ramp up gradually before a sharp traffic increase (gives S3 time to split internal partitions)                                                 |
 
 ### 10.4 Cost optimization
 

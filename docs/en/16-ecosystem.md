@@ -725,7 +725,7 @@ s3://amzn-s3-demo-bucket/curated/events/dt=2026-10-02/part-00000.parquet
 ```
 
 - The `key=value/` format is a common language that Athena / Glue / Spark / Trino / DuckDB / Polars all understand.
-- S3 request rates scale per prefix (a guideline is 3,500 PUT / 5,500 GET req/s per prefix). Splitting prefixes by date spreads the load naturally.
+- S3 request rates scale per prefix (a guideline is 3,500 PUT / 11,000 GET req/s per prefix). Splitting prefixes by date spreads the load naturally.
 
 ### 12.2 Choosing the granularity
 

@@ -6,36 +6,36 @@ S3 has been around since 2006, so "common knowledge" based on old blog posts and
 
 ## 0. Misconceptions at a glance
 
-| #   | Misconception                                                                   | Reality (as of 2026-10)                                                                                            |
-| --- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| 1   | S3 is eventually consistent, so you may not be able to read right after writing | Strong read-after-write consistency (including LIST) since December 2020                                           |
-| 2   | S3 has folders                                                                  | General purpose buckets have a flat key space. Folders are just how prefixes are displayed                         |
-| 3   | Keys are slow unless you randomize their beginnings                             | Since the 2018 improvements, 3,500/5,500 req/s per prefix. Randomizing is unnecessary; spreading load still helps  |
-| 4   | The maximum object size is 5 TB                                                 | 50 TB (48.8 TiB) since December 2025                                                                               |
-| 5   | Objects are not encrypted unless you turn it on                                 | All new objects are encrypted with SSE-S3 automatically since January 2023                                         |
-| 6   | The first thing to do with a new bucket is set ACLs                             | Since April 2023, new buckets default to ACLs disabled (Bucket owner enforced) and BPA enabled                     |
-| 7   | You can serve a static site over HTTPS from the website endpoint                | The website endpoint is HTTP only. Use CloudFront for HTTPS                                                        |
-| 8   | The ETag is the file's MD5                                                      | Not an MD5 for multipart uploads or SSE-KMS                                                                        |
-| 9   | Objects in Glacier are readable right away                                      | Everything except Instant Retrieval requires a restore                                                             |
-| 10  | Lifecycle rules take effect the moment you set them                             | Evaluated asynchronously once a day. It can take several days                                                      |
-| 11  | Turning off versioning removes old versions                                     | You can only suspend it, and existing versions remain                                                              |
-| 12  | Setting up replication also copies existing objects                             | New objects only. Use Batch Replication for existing ones                                                          |
-| 13  | Deletes are always synced by replication                                        | Delete marker replication depends on configuration; version-specific deletes are not replicated                    |
-| 14  | When you get a 403, you only need to check the IAM policy                       | Many layers: bucket policy, BPA, KMS, VPCE, SCP/RCP, ACLs, and more                                                |
-| 15  | A missing key always returns 404                                                | Without `s3:ListBucket`, you get 403                                                                               |
-| 16  | A presigned URL is valid for up to 7 days                                       | If created with temporary credentials, their expiration is the limit                                               |
-| 17  | Intelligent-Tiering saves money on small files too                              | Objects under 128 KB are not monitored and always pay the Frequent Access rate                                     |
-| 18  | 503 SlowDown means S3 is having an outage                                       | Usually throttling while S3 scales. Handle it with retries and by spreading load                                   |
-| 19  | One Zone-IA has low durability                                                  | Same 11 nines durability target, but data can be lost if the AZ is lost                                            |
-| 20  | A bucket name only needs to be unique within your account                       | In the global namespace it must be unique across the partition. Account regional namespaces exist since March 2026 |
-| 21  | You are billed for every S3 403 error                                           | 403s from outside your organization or account are not billed to the bucket owner                                  |
-| 22  | S3 cannot prevent concurrent write conflicts                                    | Conditional writes (`If-None-Match` / `If-Match`) and conditional deletes exist                                    |
-| 23  | SSE-C is the most secure option                                                 | Key management is a heavy burden, and since April 2026 it is blocked by default for new buckets and others         |
-| 24  | You can create as many buckets as you like for free                             | Default quota is 10,000, and buckets beyond 2,000 are billed under `Global-Bucket-Hrs`                             |
-| 25  | The total from `aws s3 ls --summarize` is your billed storage                   | It excludes noncurrent versions, incomplete MPUs, metadata, and more                                               |
-| 26  | Gateway endpoints work from on premises too                                     | VPC only. On premises needs an interface endpoint                                                                  |
-| 27  | Event notifications arrive exactly once and in order                            | At-least-once. Duplicates and reordering happen                                                                    |
-| 28  | Only you can reuse a bucket name you deleted                                    | In the global namespace, anyone can recreate it                                                                    |
+| #   | Misconception                                                                   | Reality (as of 2026-10)                                                                                                                       |
+| --- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | S3 is eventually consistent, so you may not be able to read right after writing | Strong read-after-write consistency (including LIST) since December 2020                                                                      |
+| 2   | S3 has folders                                                                  | General purpose buckets have a flat key space. Folders are just how prefixes are displayed                                                    |
+| 3   | Keys are slow unless you randomize their beginnings                             | Since the 2018 improvements, 3,500/11,000 req/s per prefix (reads doubled in 2026-11). Randomizing is unnecessary; spreading load still helps |
+| 4   | The maximum object size is 5 TB                                                 | 50 TB (48.8 TiB) since December 2025                                                                                                          |
+| 5   | Objects are not encrypted unless you turn it on                                 | All new objects are encrypted with SSE-S3 automatically since January 2023                                                                    |
+| 6   | The first thing to do with a new bucket is set ACLs                             | Since April 2023, new buckets default to ACLs disabled (Bucket owner enforced) and BPA enabled                                                |
+| 7   | You can serve a static site over HTTPS from the website endpoint                | The website endpoint is HTTP only. Use CloudFront for HTTPS                                                                                   |
+| 8   | The ETag is the file's MD5                                                      | Not an MD5 for multipart uploads or SSE-KMS                                                                                                   |
+| 9   | Objects in Glacier are readable right away                                      | Everything except Instant Retrieval requires a restore                                                                                        |
+| 10  | Lifecycle rules take effect the moment you set them                             | Evaluated asynchronously once a day. It can take several days                                                                                 |
+| 11  | Turning off versioning removes old versions                                     | You can only suspend it, and existing versions remain                                                                                         |
+| 12  | Setting up replication also copies existing objects                             | New objects only. Use Batch Replication for existing ones                                                                                     |
+| 13  | Deletes are always synced by replication                                        | Delete marker replication depends on configuration; version-specific deletes are not replicated                                               |
+| 14  | When you get a 403, you only need to check the IAM policy                       | Many layers: bucket policy, BPA, KMS, VPCE, SCP/RCP, ACLs, and more                                                                           |
+| 15  | A missing key always returns 404                                                | Without `s3:ListBucket`, you get 403                                                                                                          |
+| 16  | A presigned URL is valid for up to 7 days                                       | If created with temporary credentials, their expiration is the limit                                                                          |
+| 17  | Intelligent-Tiering saves money on small files too                              | Objects under 128 KB are not monitored and always pay the Frequent Access rate                                                                |
+| 18  | 503 SlowDown means S3 is having an outage                                       | Usually throttling while S3 scales. Handle it with retries and by spreading load                                                              |
+| 19  | One Zone-IA has low durability                                                  | Same 11 nines durability target, but data can be lost if the AZ is lost                                                                       |
+| 20  | A bucket name only needs to be unique within your account                       | In the global namespace it must be unique across the partition. Account regional namespaces exist since March 2026                            |
+| 21  | You are billed for every S3 403 error                                           | 403s from outside your organization or account are not billed to the bucket owner                                                             |
+| 22  | S3 cannot prevent concurrent write conflicts                                    | Conditional writes (`If-None-Match` / `If-Match`) and conditional deletes exist                                                               |
+| 23  | SSE-C is the most secure option                                                 | Key management is a heavy burden, and since April 2026 it is blocked by default for new buckets and others                                    |
+| 24  | You can create as many buckets as you like for free                             | Default quota is 10,000, and buckets beyond 2,000 are billed under `Global-Bucket-Hrs`                                                        |
+| 25  | The total from `aws s3 ls --summarize` is your billed storage                   | It excludes noncurrent versions, incomplete MPUs, metadata, and more                                                                          |
+| 26  | Gateway endpoints work from on premises too                                     | VPC only. On premises needs an interface endpoint                                                                                             |
+| 27  | Event notifications arrive exactly once and in order                            | At-least-once. Duplicates and reordering happen                                                                                               |
+| 28  | Only you can reuse a bucket name you deleted                                    | In the global namespace, anyone can recreate it                                                                                               |
 
 ## 1. Consistency and namespace
 
@@ -57,7 +57,7 @@ The exception is S3 Express One Zone directory buckets, which have a hierarchica
 
 ### Q3. You need random hashes at the start of keys to get good performance
 
-Partly a misconception. Before the 2018 performance improvements, spreading out the beginnings of key names was recommended. Today S3 supports at least 3,500 write and 5,500 read requests per second per prefix, with no limit on the number of prefixes.
+Partly a misconception. Before the 2018 performance improvements, spreading out the beginnings of key names was recommended. Today S3 supports at least 3,500 write and 11,000 read requests per second per prefix, with no limit on the number of prefixes.
 
 Randomizing itself is unnecessary, but avoiding extreme request concentration on a single prefix still helps. During sudden traffic spikes, 503 SlowDown can appear until internal partitioning catches up.
 

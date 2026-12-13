@@ -274,7 +274,7 @@ aws configure set default.s3.multipart_chunksize 16MB
 
 ## 5. 503 SlowDown (スロットリング)
 
-S3 はプレフィックスあたり少なくとも毎秒 3,500 の PUT/COPY/POST/DELETE、5,500 の GET/HEAD をサポートし、負荷に応じて自動的にパーティションを分割してスケールする。分割の途中では一時的に 503 SlowDown が返ることがある。
+S3 はプレフィックスあたり少なくとも毎秒 3,500 の PUT/COPY/POST/DELETE、11,000 の GET/HEAD をサポートし、負荷に応じて自動的にパーティションを分割してスケールする。分割の途中では一時的に 503 SlowDown が返ることがある。
 
 ```mermaid
 flowchart LR

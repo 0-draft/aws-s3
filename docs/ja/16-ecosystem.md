@@ -725,7 +725,7 @@ s3://amzn-s3-demo-bucket/curated/events/dt=2026-10-02/part-00000.parquet
 ```
 
 - `key=value/` 形式は Athena / Glue / Spark / Trino / DuckDB / Polars がすべて理解する共通語。
-- S3 のリクエストレートは prefix 単位でスケールする (prefix あたり PUT 3,500 / GET 5,500 req/s が目安)。日付で prefix が分かれると自然に分散する。
+- S3 のリクエストレートは prefix 単位でスケールする (prefix あたり PUT 3,500 / GET 11,000 req/s が目安)。日付で prefix が分かれると自然に分散する。
 
 ### 12.2 粒度の選び方
 

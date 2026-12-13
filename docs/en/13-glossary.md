@@ -15,7 +15,7 @@ This glossary lists terms used in and around S3 in alphabetical order (symbols a
 | Term                     | Description                                                                                                                                                                         | Related          |
 | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
 | 11 nines (99.999999999%) | The annual object durability that S3 Standard and other classes are designed for. If you store 10 million objects, you can expect to lose one object every 10,000 years on average. | Durability       |
-| 3,500 / 5,500            | The minimum requests per second supported per prefix (3,500 for PUT/COPY/POST/DELETE, 5,500 for GET/HEAD). Total throughput scales linearly as you add prefixes.                    | Prefix, SlowDown |
+| 3,500 / 11,000           | The minimum requests per second supported per prefix (3,500 for PUT/COPY/POST/DELETE, 11,000 for GET/HEAD). Total throughput scales linearly as you add prefixes.                   | Prefix, SlowDown |
 
 ## A
 

@@ -184,7 +184,7 @@ Consequences of the flat namespace:
 
 ### 3.3 Prefixes are also a unit of performance
 
-A general purpose bucket can handle **at least 3,500 PUT/COPY/POST/DELETE req/s and 5,500 GET/HEAD req/s per partitioned prefix**. There is no limit on the number of prefixes, so spreading requests across prefixes scales horizontally (for example, 10 prefixes give 55,000 read req/s).
+A general purpose bucket can handle **at least 3,500 PUT/COPY/POST/DELETE req/s and 11,000 GET/HEAD req/s per partitioned prefix**. There is no limit on the number of prefixes, so spreading requests across prefixes scales horizontally (for example, 10 prefixes give 110,000 read req/s).
 
 When load spikes, S3 automatically repartitions prefixes, and while that happens it may temporarily return `503 Slow Down`. Clients are expected to absorb this with retries using exponential backoff.
 
@@ -608,7 +608,7 @@ Main values as of 2026-10. Figures come from the S3 quota table in the AWS Gener
 | Item                       | Value                                     |
 | -------------------------- | ----------------------------------------- |
 | Writes per prefix          | At least 3,500 PUT/COPY/POST/DELETE req/s |
-| Reads per prefix           | At least 5,500 GET/HEAD req/s             |
+| Reads per prefix           | At least 11,000 GET/HEAD req/s            |
 | Number of prefixes         | Unlimited                                 |
 | Per directory bucket       | Up to 2 million GET TPS / 200,000 PUT TPS |
 | Glacier restore requests   | 1,000 TPS / account                       |

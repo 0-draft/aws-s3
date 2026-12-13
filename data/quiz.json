@@ -121,13 +121,13 @@
       "ja": "S3 がプレフィックスあたり最低限サポートする GET/HEAD リクエスト数 (毎秒) はどれか。"
     },
     "choices": {
-      "en": ["5,500", "3,500", "100", "55,000"],
-      "ja": ["5,500", "3,500", "100", "55,000"]
+      "en": ["11,000", "3,500", "5,500", "110,000"],
+      "ja": ["11,000", "3,500", "5,500", "110,000"]
     },
     "answer": 0,
     "explanation": {
-      "en": "S3 supports at least 3,500 PUT/COPY/POST/DELETE and 5,500 GET/HEAD requests per second per prefix, and there is no limit to the number of prefixes.",
-      "ja": "プレフィックスあたり少なくとも PUT/COPY/POST/DELETE が毎秒 3,500、GET/HEAD が毎秒 5,500。プレフィックス数に上限はない。"
+      "en": "S3 supports at least 3,500 PUT/COPY/POST/DELETE and 11,000 GET/HEAD requests per second per prefix (reads were raised from 5,500 in 2026-11), and there is no limit to the number of prefixes.",
+      "ja": "プレフィックスあたり少なくとも PUT/COPY/POST/DELETE が毎秒 3,500、GET/HEAD が毎秒 11,000 (2026-11 に 5,500 から引き上げ)。プレフィックス数に上限はない。"
     },
     "difficulty": "medium",
     "topic": {
