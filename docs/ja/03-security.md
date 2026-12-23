@@ -655,15 +655,15 @@ RCP の登場以前は、すべてのバケットポリシーに同じ Deny 文�
 
 ### 10.1 サーバーアクセスログ vs CloudTrail データイベント
 
-| 項目     | S3 サーバーアクセスログ                                                                      | CloudTrail データイベント                                                |
-| -------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| 料金     | ログ配信自体は無料 (保存料金のみ)                                                            | データイベント 10 万件あたり課金                                         |
-| 配信保証 | ベストエフォート (欠落・遅延ありうる)                                                        | 高信頼 (通常 5 分程度以内)                                               |
-| 形式     | スペース区切りテキスト                                                                       | JSON                                                                     |
-| 記録内容 | 認証失敗、匿名アクセス、ライフサイクル遷移、HTTP ステータス、`aclRequired`、TLS バージョン等 | IAM プリンシパル詳細、リクエストパラメータ、`tlsDetails`、組織横断の集約 |
-| 粒度指定 | バケット単位                                                                                 | 高度なイベントセレクタでバケット / プレフィックス / 読み書き種別を指定   |
-| 配信先   | 同一リージョン・同一アカウント所有の別バケット推奨                                           | S3 / CloudWatch Logs / CloudTrail Lake                                   |
-| 主用途   | 低コストな大量アクセス分析、課金調査                                                         | セキュリティ監査、フォレンジック、検知                                   |
+| 項目     | S3 サーバーアクセスログ                                                                                                                          | CloudTrail データイベント                                                |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| 料金     | ログ配信自体は無料 (保存料金のみ)                                                                                                                | データイベント 10 万件あたり課金                                         |
+| 配信保証 | ベストエフォート (欠落・遅延ありうる)                                                                                                            | 高信頼 (通常 5 分程度以内)                                               |
+| 形式     | スペース区切りテキスト                                                                                                                           | JSON                                                                     |
+| 記録内容 | 認証失敗、匿名アクセス、ライフサイクル遷移、HTTP ステータス、`aclRequired`、TLS バージョン等                                                     | IAM プリンシパル詳細、リクエストパラメータ、`tlsDetails`、組織横断の集約 |
+| 粒度指定 | バケット単位                                                                                                                                     | 高度なイベントセレクタでバケット / プレフィックス / 読み書き種別を指定   |
+| 配信先   | 同一リージョン・同一アカウント所有の別バケット推奨。CloudWatch の vended logs 経由で CloudWatch Logs、S3 (JSON / Parquet)、Firehose にも配信可能 | S3 / CloudWatch Logs / CloudTrail Lake                                   |
+| 主用途   | 低コストな大量アクセス分析、課金調査                                                                                                             | セキュリティ監査、フォレンジック、検知                                   |
 
 ```bash
 # CloudTrail: 特定バケットの書き込みデータイベントのみ記録
@@ -689,6 +689,8 @@ aws s3api put-bucket-logging --bucket amzn-s3-demo-bucket \
     }
   }'
 ```
+
+CloudWatch の vended logs 経由の配信では、任意フィールドを省ける (2026-12-17 から)。残したいフィールドを `--record-fields` にすべて並べる。`requester`、`operation`、`key_name`、`http_status` など 11 フィールドは必須。`remote_ip` は任意扱いなので、送信元アドレスで調査するなら残しておく。設定は配信単位で、配信済みの記録は変わらない。全リージョンへの展開には数週間かかるとされている。テーブルバケットもサーバーアクセスログに対応し、汎用バケットに配信される (2026-11-10 から)。
 
 ログ保存先バケットを監視対象バケット自身にすると無限ループになるので避ける。ログ配信先バケットは、`logging.s3.amazonaws.com` サービスプリンシパルにバケットポリシーで書き込みを許可する (ACL 無効化後の推奨方式)。
 
@@ -1370,6 +1372,10 @@ RCP では `Principal` は `"*"` 固定、`Effect` は Deny が基本 (RCPFullAW
 - [Cross-region enabled AWS services (AWS PrivateLink Guide)](https://docs.aws.amazon.com/vpc/latest/privatelink/aws-services-cross-region-privatelink-support.html)
 - [Building a data perimeter on AWS (whitepaper)](https://docs.aws.amazon.com/whitepapers/latest/building-a-data-perimeter-on-aws/perimeter-overview.html)
 - [Logging options for Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/logging-with-S3.html)
+- [Delivering server access logs to CloudWatch Logs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-enabling.html)
+- [Server access log format in CloudWatch Logs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-log-format.html)
+- [S3 server access logs field selection (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-server-access-logs-field-selection-cloudwatch)
+- [S3 Tables server access logging (2026-11)](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-server-access-logging/)
 - [GuardDuty S3 Protection](https://docs.aws.amazon.com/guardduty/latest/ug/s3-protection.html)
 - [How does Malware Protection for S3 work?](https://docs.aws.amazon.com/guardduty/latest/ug/how-malware-protection-for-s3-gdu-works.html)
 - [Using tag-based access control (TBAC) with Malware Protection for S3](https://docs.aws.amazon.com/guardduty/latest/ug/tag-based-access-s3-malware-protection.html)

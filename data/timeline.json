@@ -884,6 +884,19 @@
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-s3-tables-table-bucket-increase"
   },
   {
+    "date": "2026-11-10",
+    "title": {
+      "en": "S3 Tables server access logging",
+      "ja": "S3 Tables のサーバーアクセスログ"
+    },
+    "description": {
+      "en": "Requests to a table bucket are logged to a general purpose bucket, with the table name and namespace in each record.",
+      "ja": "テーブルバケットへのリクエストを汎用バケットに記録。各レコードにテーブル名と名前空間が入る。"
+    },
+    "category": "security",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-server-access-logging/"
+  },
+  {
     "date": "2026-11-16",
     "title": {
       "en": "S3 Vectors hybrid search",
@@ -1038,5 +1051,18 @@
     },
     "category": "security",
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-vectors-server-access-logging/"
+  },
+  {
+    "date": "2026-12-17",
+    "title": {
+      "en": "Field selection for server access logs",
+      "ja": "サーバーアクセスログのフィールド選択"
+    },
+    "description": {
+      "en": "Deliveries through CloudWatch vended logs can drop optional fields; 11 fields stay mandatory.",
+      "ja": "CloudWatch の vended logs 経由の配信で任意フィールドを省ける。11 フィールドは必須。"
+    },
+    "category": "security",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-server-access-logs-field-selection-cloudwatch"
   }
 ]

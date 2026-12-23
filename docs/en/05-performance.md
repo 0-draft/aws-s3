@@ -741,13 +741,13 @@ s5cmd run cmds.txt
 
 ## 14. Observability and troubleshooting
 
-| Tool                                          | What to look at                                                                                                                                                                            |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| CloudWatch request metrics (paid, per filter) | `AllRequests`, `4xxErrors`, `5xxErrors`, `FirstByteLatency`, `TotalRequestLatency`, `BytesDownloaded`                                                                                      |
-| S3 Storage Lens advanced metrics              | 503 error counts, request origins, the **performance metrics** added in December 2025 (access patterns, cross-Region requests, object access counts), analysis across billions of prefixes |
-| Server access logs                            | `Turn-Around Time`, `Total Time`, HTTP status, key. Source Region information since February 2026; delivery to CloudWatch Logs / S3 Tables since June 2026                                 |
-| CloudTrail data events                        | Who called what (more for auditing than performance analysis)                                                                                                                              |
-| SDK metrics / logs                            | Retry counts, latency distribution                                                                                                                                                         |
+| Tool                                          | What to look at                                                                                                                                                                                                      |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CloudWatch request metrics (paid, per filter) | `AllRequests`, `4xxErrors`, `5xxErrors`, `FirstByteLatency`, `TotalRequestLatency`, `BytesDownloaded`                                                                                                                |
+| S3 Storage Lens advanced metrics              | 503 error counts, request origins, the **performance metrics** added in December 2025 (access patterns, cross-Region requests, object access counts), analysis across billions of prefixes                           |
+| Server access logs                            | `Turn-Around Time`, `Total Time`, HTTP status, key. Source Region information since February 2026; delivery to CloudWatch Logs / S3 Tables since June 2026, with a choice of fields per delivery since December 2026 |
+| CloudTrail data events                        | Who called what (more for auditing than performance analysis)                                                                                                                                                        |
+| SDK metrics / logs                            | Retry counts, latency distribution                                                                                                                                                                                   |
 
 A large gap between `FirstByteLatency` (from S3 receiving the request to returning the first byte) and `TotalRequestLatency` → the network or client-side receiving is slow. High `FirstByteLatency` itself → suspect the S3 side (or throttling).
 
@@ -817,6 +817,7 @@ A large gap between `FirstByteLatency` (from S3 receiving the request to returni
 - [Multi-Region Access Points in Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPoints.html)
 - [S3 Storage Lens adds performance metrics (2025-12)](https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-s3-storage-lens-performance-metrics-prefixes-export-tables/)
 - [Amazon S3 server access logs to CloudWatch Logs and S3 Tables (2026-06)](https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-s3-cloudwatch-logs-tables/)
+- [S3 server access logs field selection (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-server-access-logs-field-selection-cloudwatch)
 - [Amazon EC2 instance network bandwidth](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-network-bandwidth.html)
 - [MinIO warp](https://github.com/minio/warp)
 - [s5cmd](https://github.com/peak/s5cmd)
