@@ -45,12 +45,14 @@ timeline
             : S3 Tables が全 Iceberg V3 データ型に対応
             : Express One Zone が計 15 リージョンに
     2026-10 : テーブルバケット上限 100 / リージョン
+            : Express One Zone が計 19 リージョンに
     2026-11 : プレフィックスあたり毎秒 11,000 GET/HEAD
             : S3 Vectors ハイブリッド検索
             : Intelligent-Tiering をバケットの既定ストレージクラスに
             : S3 Tables PutRows によるストリーミング取り込み
             : アップロード途中のマルチパートを GetPart で読める
     2026-12 : テーブルバケットあたり 100,000 テーブル
+            : Express One Zone が計 25 リージョンに
 ```
 
 ## 1. なぜ S3 はデータベース / レイクハウス / AI 基盤になろうとしているのか
@@ -110,15 +112,15 @@ Warfield は 2026-08 の寄稿「DuckDB and the changing physics of analytics」
 
 性能面の詳細は [05-performance](05-performance.md) の Express One Zone 節にある。ここでは「新しい S3 の形」として整理する。
 
-| 項目          | 内容                                                                                                                                             |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| 発表          | 2023-11 (re:Invent 2023)                                                                                                                         |
-| 本質          | 単一 AZ、高性能ハードウェア、**ディレクトリバケット** という新バケット種別                                                                       |
-| 認証          | `CreateSession` で 5 分有効のセッションクレデンシャル                                                                                            |
-| 性能          | 一貫した 1 桁 ms、バケットあたり最大 200 万 GET/s・20 万 PUT/s (既定は 20 万 / 10 万)                                                            |
-| 2024 年の追加 | Lifecycle による有効期限、**append** (`PutObject` の `x-amz-write-offset-bytes`)、条件付き書き込み                                               |
-| 2025 年の追加 | **価格改定 (2025-04)**、Access Points、タグ (ABAC、コスト配分)、**RenameObject (2025-06)**、AWS FIS での AZ 障害テスト                           |
-| 2026 年の追加 | S3 Inventory 対応 (2026-04)、7 リージョン追加で計 15 リージョン (2026-09)、さらに 6 リージョン追加で User Guide の一覧は 25 リージョン (2026-12) |
+| 項目          | 内容                                                                                                                   |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| 発表          | 2023-11 (re:Invent 2023)                                                                                               |
+| 本質          | 単一 AZ、高性能ハードウェア、**ディレクトリバケット** という新バケット種別                                             |
+| 認証          | `CreateSession` で 5 分有効のセッションクレデンシャル                                                                  |
+| 性能          | 一貫した 1 桁 ms、バケットあたり最大 200 万 GET/s・20 万 PUT/s (既定は 20 万 / 10 万)                                  |
+| 2024 年の追加 | Lifecycle による有効期限、**append** (`PutObject` の `x-amz-write-offset-bytes`)、条件付き書き込み                     |
+| 2025 年の追加 | **価格改定 (2025-04)**、Access Points、タグ (ABAC、コスト配分)、**RenameObject (2025-06)**、AWS FIS での AZ 障害テスト |
+| 2026 年の追加 | S3 Inventory 対応 (2026-04)、提供リージョンの拡大: 計 15 (2026-09)、19 (2026-10)、25 (2026-12)                         |
 
 2025-04 の値下げ (us-east-1): ストレージ $0.16 → $0.11/GB-月、PUT $0.00113/1,000、GET $0.00003/1,000、アップロード $0.0032/GB、取得 $0.0006/GB。
 
@@ -681,6 +683,7 @@ flowchart TB
 - [S3 Express One Zone atomic renaming (2025-06)](https://aws.amazon.com/about-aws/whats-new/2025/06/amazon-s3-express-one-zone-atomic-renaming-objects-api/)
 - [S3 Express One Zone supports S3 Inventory (2026-04)](https://aws.amazon.com/about-aws/whats-new/2026/04/s3-express-one-zone-supports-s3-inventory/)
 - [S3 Express One Zone in 7 additional Regions (2026-09)](https://aws.amazon.com/about-aws/whats-new/2026/09/s3-express-one-zone-7-regions/)
+- [S3 Express One Zone in 4 additional Regions (2026-10)](https://aws.amazon.com/about-aws/whats-new/2026/10/s3-express-one-zone-4-additional-regions/)
 - [S3 Express One Zone in 6 additional Regions (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/s3-express-one-zone-6-additional-regions/)
 - [Directory bucket Regions, Availability Zones and endpoints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-Endpoints.html)
 - [Amazon S3 now supports conditional writes (2024-08)](https://aws.amazon.com/about-aws/whats-new/2024/08/amazon-s3-conditional-writes/)

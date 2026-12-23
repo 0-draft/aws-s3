@@ -66,14 +66,14 @@ S3 became generally available in the US on **2006-03-14** (Pi Day), making it on
 
 According to the 20th-anniversary post (published 2026-03-13), S3 at launch looked like this.
 
-| Item                | At launch in 2006                           | 2026                                                                      |
-| ------------------- | ------------------------------------------- | ------------------------------------------------------------------------- |
-| Total capacity      | About 1 PB                                  | Hundreds of exabytes                                                      |
-| Storage nodes       | About 400 nodes / 15 racks / 3 data centers | Not published (said to be tens of millions of HDDs)                       |
-| Total bandwidth     | 15 Gbps                                     | Said to peak at about 1 PB/s (see below; treat the source with caution)   |
-| Maximum object size | 5 GB                                        | 50 TB (10,000x)                                                           |
-| Storage price       | 15 cents / GB-month                         | Just over 2 cents / GB-month (about 85% lower)                            |
-| Scale               | —                                           | Over 500 trillion objects, over 200 million req/s, 39 Regions and 123 AZs |
+| Item                | At launch in 2006                           | 2026                                                                                |
+| ------------------- | ------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Total capacity      | About 1 PB                                  | Hundreds of exabytes                                                                |
+| Storage nodes       | About 400 nodes / 15 racks / 3 data centers | Not published (said to be tens of millions of HDDs)                                 |
+| Total bandwidth     | 15 Gbps                                     | Said to peak at about 1 PB/s (see below; treat the source with caution)             |
+| Maximum object size | 5 GB                                        | 50 TB (10,000x)                                                                     |
+| Storage price       | 15 cents / GB-month                         | Just over 2 cents / GB-month (about 85% lower)                                      |
+| Scale               | —                                           | Over 500 trillion objects, over 200 million req/s, 39 Regions and 123 AZs (2026-03) |
 
 ### 2.2 Major milestones
 
@@ -320,7 +320,7 @@ e.g. my-cache--use1-az4--x-s3
 
 ### 6.1 Regions
 
-A bucket's Region is chosen at creation and cannot be changed afterward. Data does not leave that Region unless you explicitly replicate it. As of 2026-03, S3 runs in 39 Regions and 123 AZs (20th-anniversary post). AWS opened the South America (Chile) Region, `sa-west-1`, on 2026-12-14 with S3 endpoints, and now counts 40 Regions and 127 AZs.
+A bucket's Region is chosen at creation and cannot be changed afterward. Data does not leave that Region unless you explicitly replicate it. As of 2026-03, S3 runs in 39 Regions and 123 AZs (20th-anniversary post). AWS opened the South America (Chile) Region, `sa-west-1`, on 2026-12-14 with S3 endpoints. As of 2026-12-24 AWS publishes a total of 40 Regions and 127 AZs.
 
 ### 6.2 Two URL styles
 
@@ -359,7 +359,7 @@ Virtual-hosted style is recommended because the bucket name is part of the DNS h
 
 ### 7.1 HTTP verbs and operations
 
-The S3 API maps fairly directly onto HTTP verbs.
+The S3 API maps fairly directly onto HTTP verbs. The older SOAP API is gone: the User Guide lists its support as discontinued on 2026-11-12 ([document history](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WhatsNew.html)).
 
 | HTTP                     | Target                                        | Main operations                                                                      |
 | ------------------------ | --------------------------------------------- | ------------------------------------------------------------------------------------ |

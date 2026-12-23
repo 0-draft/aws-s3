@@ -884,6 +884,19 @@
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-s3-tables-table-bucket-increase"
   },
   {
+    "date": "2026-10-12",
+    "title": {
+      "en": "Express One Zone in 4 more Regions",
+      "ja": "Express One Zone が 4 リージョン追加"
+    },
+    "description": {
+      "en": "London, Jakarta, Hong Kong and Cape Town bring the total to 19 Regions.",
+      "ja": "ロンドン、ジャカルタ、香港、ケープタウンが加わり、計 19 リージョンに。"
+    },
+    "category": "performance",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/10/s3-express-one-zone-4-additional-regions/"
+  },
+  {
     "date": "2026-11-04",
     "title": {
       "en": "Managed Hive-to-Iceberg migration for S3 Tables",
@@ -908,6 +921,19 @@
     },
     "category": "security",
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-server-access-logging/"
+  },
+  {
+    "date": "2026-11-12",
+    "title": {
+      "en": "SOAP API support ends",
+      "ja": "SOAP API のサポート終了"
+    },
+    "description": {
+      "en": "The SOAP API is discontinued. Use the REST API or the SDKs.",
+      "ja": "SOAP API が廃止。REST API か SDK を使う。"
+    },
+    "category": "api",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WhatsNew.html"
   },
   {
     "date": "2026-11-16",

@@ -45,12 +45,14 @@ timeline
             : S3 Tables supports all Iceberg V3 data types
             : Express One Zone in 15 Regions total
     2026-10 : Table bucket quota 100 per Region
+            : Express One Zone in 19 Regions total
     2026-11 : 11,000 GET/HEAD per second per prefix
             : S3 Vectors hybrid search
             : Intelligent-Tiering as a bucket's default storage class
             : S3 Tables PutRows streaming ingestion
             : GetPart for multipart uploads in progress
     2026-12 : 100,000 tables per table bucket
+            : Express One Zone in 25 Regions total
 ```
 
 ## 1. Why S3 is becoming a database, a lakehouse, and an AI platform
@@ -118,7 +120,7 @@ Performance details are in the Express One Zone section of [05-performance](05-p
 | Performance    | Consistent single-digit ms; up to 2 million GET/s and 200,000 PUT/s per bucket (defaults: 200,000 / 100,000)                           |
 | Added in 2024  | Lifecycle expiration, **append** (`x-amz-write-offset-bytes` on `PutObject`), conditional writes                                       |
 | Added in 2025  | **Price revision (2025-04)**, Access Points, tags (ABAC, cost allocation), **RenameObject (2025-06)**, AZ failure testing with AWS FIS |
-| Added in 2026  | S3 Inventory support (2026-04), 7 more Regions for 15 total (2026-09), 6 more with 25 listed in the User Guide (2026-12)               |
+| Added in 2026  | S3 Inventory support (2026-04), more Regions: 15 in total (2026-09), 19 (2026-10), 25 (2026-12)                                        |
 
 The 2025-04 price cut (us-east-1): storage $0.16 → $0.11/GB-month, PUT $0.00113/1,000, GET $0.00003/1,000, upload $0.0032/GB, retrieval $0.0006/GB.
 
@@ -681,6 +683,7 @@ flowchart TB
 - [S3 Express One Zone atomic renaming (2025-06)](https://aws.amazon.com/about-aws/whats-new/2025/06/amazon-s3-express-one-zone-atomic-renaming-objects-api/)
 - [S3 Express One Zone supports S3 Inventory (2026-04)](https://aws.amazon.com/about-aws/whats-new/2026/04/s3-express-one-zone-supports-s3-inventory/)
 - [S3 Express One Zone in 7 additional Regions (2026-09)](https://aws.amazon.com/about-aws/whats-new/2026/09/s3-express-one-zone-7-regions/)
+- [S3 Express One Zone in 4 additional Regions (2026-10)](https://aws.amazon.com/about-aws/whats-new/2026/10/s3-express-one-zone-4-additional-regions/)
 - [S3 Express One Zone in 6 additional Regions (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/s3-express-one-zone-6-additional-regions/)
 - [Directory bucket Regions, Availability Zones and endpoints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-Endpoints.html)
 - [Amazon S3 now supports conditional writes (2024-08)](https://aws.amazon.com/about-aws/whats-new/2024/08/amazon-s3-conditional-writes/)
