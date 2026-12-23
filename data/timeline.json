@@ -932,7 +932,7 @@
       "en": "The SOAP API is discontinued. Use the REST API or the SDKs.",
       "ja": "SOAP API が廃止。REST API か SDK を使う。"
     },
-    "category": "api",
+    "category": "security",
     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WhatsNew.html"
   },
   {
