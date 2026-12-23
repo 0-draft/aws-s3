@@ -884,6 +884,19 @@
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-s3-tables-table-bucket-increase"
   },
   {
+    "date": "2026-11-04",
+    "title": {
+      "en": "Managed Hive-to-Iceberg migration for S3 Tables",
+      "ja": "S3 Tables の Hive → Iceberg マネージド移行"
+    },
+    "description": {
+      "en": "S3 Tables validates, converts and copies Glue-registered Hive tables in Parquet while the source stays in use. You pay for the data copied.",
+      "ja": "Glue 登録の Parquet 形式 Hive テーブルを、元テーブルを使い続けたまま検証・変換・コピーする。課金はコピーしたデータ分。"
+    },
+    "category": "data",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-managed-migration-hive-to-iceberg/"
+  },
+  {
     "date": "2026-11-10",
     "title": {
       "en": "S3 Tables server access logging",
