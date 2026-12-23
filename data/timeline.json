@@ -884,19 +884,6 @@
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-s3-tables-table-bucket-increase"
   },
   {
-    "date": "2026-10-12",
-    "title": {
-      "en": "Express One Zone in 4 more Regions",
-      "ja": "Express One Zone が 4 リージョン追加"
-    },
-    "description": {
-      "en": "London, Jakarta, Hong Kong and Cape Town bring the total to 19 Regions.",
-      "ja": "ロンドン、ジャカルタ、香港、ケープタウンが加わり、計 19 リージョンに。"
-    },
-    "category": "performance",
-    "url": "https://aws.amazon.com/about-aws/whats-new/2026/10/s3-express-one-zone-4-additional-regions/"
-  },
-  {
     "date": "2026-11-04",
     "title": {
       "en": "Managed Hive-to-Iceberg migration for S3 Tables",
@@ -1090,6 +1077,19 @@
     },
     "category": "security",
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-vectors-server-access-logging/"
+  },
+  {
+    "date": "2026-12-14",
+    "title": {
+      "en": "Express One Zone reaches 25 Regions",
+      "ja": "Express One Zone が 25 リージョンに"
+    },
+    "description": {
+      "en": "Six more Regions, after seven in September and four in October.",
+      "ja": "9 月の 7、10 月の 4 に続き、6 リージョンを追加。"
+    },
+    "category": "performance",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/s3-express-one-zone-6-additional-regions/"
   },
   {
     "date": "2026-12-17",
