@@ -49,7 +49,7 @@ File numbers reflect the order chapters were researched; the site and this table
 | Competitors     | Price scatter, price sheet, feature matrix and profiles for 22 services                          | `data/competitors.json`                                                      |
 | Market          | Cloud market share by quarter, object storage market estimates, S3 scale numbers                 | `data/market.json`                                                           |
 | Case studies    | 38 public cases, including companies that left S3                                                | `data/cases.json`                                                            |
-| Timeline        | 68 dated events from 2006 to 2026                                                                | `data/timeline.json`                                                         |
+| Timeline        | 87 dated events from 2006 to 2026                                                                | `data/timeline.json`                                                         |
 | Commands        | 134 searchable CLI, SDK and third-party recipes; destructive ones are flagged                    | `data/commands.json`                                                         |
 | API             | 309 operations across S3, S3 Control, Tables, Vectors, Files and Outposts                        | `data/api.json`                                                              |
 | Ecosystem       | 77 services and tools that read and write S3                                                     | `data/ecosystem.json`                                                        |

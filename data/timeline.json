@@ -1103,5 +1103,31 @@
     },
     "category": "security",
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-server-access-logs-field-selection-cloudwatch"
+  },
+  {
+    "date": "2026-12-22",
+    "title": {
+      "en": "PutRows in 9 more Regions",
+      "ja": "PutRows が 9 リージョン追加"
+    },
+    "description": {
+      "en": "Direct row writes to S3 Tables reach N. California, Canada (Central), Hong Kong, Hyderabad, Malaysia, Osaka, Thailand, Milan, and Spain.",
+      "ja": "S3 Tables への行の直接書き込みが、北カリフォルニア、カナダ (中部)、香港、ハイデラバード、マレーシア、大阪、タイ、ミラノ、スペインでも利用可能に。"
+    },
+    "category": "data",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-tables-direct-streaming-ingestion-additional-regions/"
+  },
+  {
+    "date": "2026-12-22",
+    "title": {
+      "en": "S3 Files in the AWS European Sovereign Cloud",
+      "ja": "S3 Files が AWS European Sovereign Cloud に対応"
+    },
+    "description": {
+      "en": "S3 Files is available in the AWS European Sovereign Cloud.",
+      "ja": "AWS European Sovereign Cloud で S3 Files を利用できるように。"
+    },
+    "category": "data",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-files-european-sovereign-cloud/"
   }
 ]
