@@ -1038,5 +1038,57 @@
     },
     "category": "security",
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-vectors-server-access-logging/"
+  },
+  {
+    "date": "2026-12-14",
+    "title": {
+      "en": "Express One Zone in 6 more Regions",
+      "ja": "Express One Zone が 6 リージョン追加"
+    },
+    "description": {
+      "en": "Osaka, Hyderabad, Melbourne, Thailand, Milan, and Tel Aviv join; AWS now counts 25 Regions.",
+      "ja": "大阪、ハイデラバード、メルボルン、タイ、ミラノ、テルアビブが加わった。AWS の発表で計 25 リージョン。"
+    },
+    "category": "storage-class",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/s3-express-one-zone-6-additional-regions/"
+  },
+  {
+    "date": "2026-12-17",
+    "title": {
+      "en": "Field selection for server access logs",
+      "ja": "サーバーアクセスログのフィールド選択"
+    },
+    "description": {
+      "en": "Access logs delivered through CloudWatch Logs can leave out optional fields to cut log size and cost. Rolling out to all Regions over the following weeks.",
+      "ja": "CloudWatch Logs 経由で配信するアクセスログから不要な任意フィールドを外し、ログのサイズと費用を減らせる。数週間かけて全リージョンに展開。"
+    },
+    "category": "security",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-server-access-logs-field-selection-cloudwatch/"
+  },
+  {
+    "date": "2026-12-22",
+    "title": {
+      "en": "PutRows in 9 more Regions",
+      "ja": "PutRows が 9 リージョン追加"
+    },
+    "description": {
+      "en": "Direct row writes to S3 Tables reach N. California, Canada (Central), Hong Kong, Hyderabad, Malaysia, Osaka, Thailand, Milan, and Spain.",
+      "ja": "S3 Tables への行の直接書き込みが、北カリフォルニア、カナダ (中部)、香港、ハイデラバード、マレーシア、大阪、タイ、ミラノ、スペインでも利用可能に。"
+    },
+    "category": "data",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-tables-direct-streaming-ingestion-additional-regions/"
+  },
+  {
+    "date": "2026-12-22",
+    "title": {
+      "en": "S3 Files in the AWS European Sovereign Cloud",
+      "ja": "S3 Files が AWS European Sovereign Cloud に対応"
+    },
+    "description": {
+      "en": "S3 Files is available in the AWS European Sovereign Cloud.",
+      "ja": "AWS European Sovereign Cloud で S3 Files を利用できるように。"
+    },
+    "category": "data",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-files-european-sovereign-cloud/"
   }
 ]
