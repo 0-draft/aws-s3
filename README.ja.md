@@ -49,7 +49,7 @@ S3 Atlas は同じ情報源を共有する 2 つの部分でできています�
 | 競合比較         | 22 サービスの価格散布図、価格表、機能マトリクス、特徴                            | `data/competitors.json`                                                      |
 | 市場             | 四半期別クラウド市場シェア、オブジェクトストレージ市場規模、数字で見る S3        | `data/market.json`                                                           |
 | 活用事例         | S3 を離れた企業も含む 38 の公開事例                                              | `data/cases.json`                                                            |
-| 年表             | 2006〜2026 年の 84 の出来事                                                      | `data/timeline.json`                                                         |
+| 年表             | 2006〜2026 年の 87 の出来事                                                      | `data/timeline.json`                                                         |
 | コマンド         | 検索できる CLI / SDK / サードパーティのレシピ 134 件。破壊的操作には印つき       | `data/commands.json`                                                         |
 | API              | S3 / S3 Control / Tables / Vectors / Files / Outposts の 309 オペレーション      | `data/api.json`                                                              |
 | エコシステム     | S3 を読み書きする 77 のサービスとツール                                          | `data/ecosystem.json`                                                        |
