@@ -118,7 +118,7 @@ Performance details are in the Express One Zone section of [05-performance](05-p
 | Performance    | Consistent single-digit ms; up to 2 million GET/s and 200,000 PUT/s per bucket (defaults: 200,000 / 100,000)                           |
 | Added in 2024  | Lifecycle expiration, **append** (`x-amz-write-offset-bytes` on `PutObject`), conditional writes                                       |
 | Added in 2025  | **Price revision (2025-04)**, Access Points, tags (ABAC, cost allocation), **RenameObject (2025-06)**, AZ failure testing with AWS FIS |
-| Added in 2026  | S3 Inventory support (2026-04), 7 more Regions for 15 total (2026-09)                                                                  |
+| Added in 2026  | S3 Inventory support (2026-04), 7 more Regions for 15 total (2026-09), 6 more with 25 listed in the User Guide (2026-12)               |
 
 The 2025-04 price cut (us-east-1): storage $0.16 → $0.11/GB-month, PUT $0.00113/1,000, GET $0.00003/1,000, upload $0.0032/GB, retrieval $0.0006/GB.
 
@@ -268,7 +268,7 @@ aws s3tables put-table-bucket-storage-class \
 | 2026-09       | All Iceberg V3 data types (geometry, geography, unknown, nanosecond timestamp, column default values)                                                                                                                     |
 | 2026-10       | Table bucket quota raised from 10 to 100 per Region                                                                                                                                                                       |
 | 2026-11       | A replica can be promoted to a writable table (11-19). Storage Lens metrics for S3 Tables (11-29). `PutRows` streaming ingestion: JSON or Avro rows written straight into a table and queryable in about a minute (11-29) |
-| 2026-12       | Aurora PostgreSQL to S3 Tables integration in preview (12-02). Up to 100,000 tables per table bucket, CloudWatch metrics for table replication (12-08)                                                                    |
+| 2026-12       | Aurora PostgreSQL to S3 Tables integration in preview (12-02). Up to 100,000 tables per table bucket, CloudWatch metrics for table replication (12-08). `PutRows` in 9 more Regions (12-22)                               |
 
 Intelligent-Tiering tiers: after 30 consecutive days without access, data moves to Infrequent Access (40% cheaper than Frequent); after 90 days, to Archive Instant Access (68% cheaper; relative to Frequent Access per AWS What's New wording).
 
@@ -564,7 +564,7 @@ If another operation runs concurrently, you may get `409 ConditionalRequestConfl
 | 09    | S3 Vectors metadata pre-filtering (ENHANCED), S3 Tables supports all Iceberg V3 types, Express One Zone in 7 more Regions, S3 Files on ECS on EC2                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | 10    | Table bucket quota 100 per Region                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | 11    | Access Grants listing across accounts, S3 Vectors hybrid search, prefix-level split cost allocation, PQ-TLS key exchange in CloudTrail and on S3 Vectors / PrivateLink endpoints, replication exclusions and Multi-Region key resolution, S3 Tables replica promotion, **11,000 GET/HEAD per second per prefix**, 40 KB filterable metadata in S3 Vectors, server-side copy between S3 and FSx through access points, **Intelligent-Tiering as default storage class**, S3 Tables `PutRows`, `GetPart`, S3 Metadata live inventory fee removed, S3 Files mounts from agents outside the VPC |
-| 12    | Aurora PostgreSQL to S3 Tables (preview), 100,000 tables per table bucket, S3 Tables replication metrics, S3 Vectors server access logging                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| 12    | Aurora PostgreSQL to S3 Tables (preview), 100,000 tables per table bucket, S3 Tables replication metrics, S3 Vectors server access logging, Express One Zone in 6 more Regions, S3 Tables `PutRows` in 9 more Regions                                                                                                                                                                                                                                                                                                                                                                       |
 
 (This aims to be comprehensive, but not every What's New entry was checked systematically. Some may be missing.)
 
@@ -661,6 +661,7 @@ flowchart TB
 - [Aurora PostgreSQL integration with S3 Tables, preview (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-s3-tables-preview/)
 - [S3 Tables up to 100,000 tables per table bucket (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/s3-tables-100k-per-bucket/)
 - [S3 Tables CloudWatch metrics for table replication (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/s3-tables-cloudwatch-metrics/)
+- [S3 Tables PutRows in 9 additional Regions (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-tables-direct-streaming-ingestion-additional-regions/)
 - [S3 Metadata removes the monthly fee for live inventory tables (2026-11)](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-metadata-removes-monthly-fee-live-inventory-tables/)
 - [S3 Vectors hybrid search (2026-11)](https://aws.amazon.com/about-aws/whats-new/2026/11/s3-vectors-hybrid-search/)
 - [S3 Vectors 40 KB filterable metadata per vector (2026-11)](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-vectors-raises-filterable-metadata-40kb-per-vector/)
@@ -677,6 +678,8 @@ flowchart TB
 - [S3 Express One Zone atomic renaming (2025-06)](https://aws.amazon.com/about-aws/whats-new/2025/06/amazon-s3-express-one-zone-atomic-renaming-objects-api/)
 - [S3 Express One Zone supports S3 Inventory (2026-04)](https://aws.amazon.com/about-aws/whats-new/2026/04/s3-express-one-zone-supports-s3-inventory/)
 - [S3 Express One Zone in 7 additional Regions (2026-09)](https://aws.amazon.com/about-aws/whats-new/2026/09/s3-express-one-zone-7-regions/)
+- [S3 Express One Zone in 6 additional Regions (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/s3-express-one-zone-6-additional-regions/)
+- [Directory bucket Regions, Availability Zones and endpoints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-Endpoints.html)
 - [Amazon S3 now supports conditional writes (2024-08)](https://aws.amazon.com/about-aws/whats-new/2024/08/amazon-s3-conditional-writes/)
 - [Amazon S3 adds new functionality for conditional writes (2024-11)](https://aws.amazon.com/about-aws/whats-new/2024/11/amazon-s3-functionality-conditional-writes/)
 - [Enforcement of conditional write operations (2024-11)](https://aws.amazon.com/about-aws/whats-new/2024/11/amazon-s3-enforcement-conditional-write-operations-general-purpose-buckets/)

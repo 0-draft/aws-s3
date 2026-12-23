@@ -162,17 +162,17 @@ xychart-beta
 
 ### 2.4 S3 の規模 (AWS 公表値)
 
-| 指標                                     | 値                                                         | 時点        | 出典              |
-| ---------------------------------------- | ---------------------------------------------------------- | ----------- | ----------------- |
-| 保存オブジェクト数                       | 500 兆超                                                   | 2026-03     | AWS 20 周年ブログ |
-| リクエスト                               | 毎秒 2 億超                                                | 2026-03     | 同上              |
-| 保存量                                   | 数百 EB                                                    | 2026-03     | 同上              |
-| 提供範囲                                 | 39 リージョン / 123 AZ                                     | 2026-03     | 同上              |
-| 最大オブジェクトサイズ                   | 50 TB (ローンチ時 5 GB)                                    | 2025-12     | re:Invent 2025    |
-| 単価                                     | $0.15/GB → 2 セント強 (約 85% 低下)                        | 2006 → 2026 | AWS 20 周年ブログ |
-| Intelligent-Tiering による顧客の累計削減 | $6B 超                                                     | 2026-03     | 同上              |
-| S3 Vectors (2025 年 7〜12 月)            | 25 万超のインデックス、400 億超のベクトル、10 億超のクエリ | 2025        | 同上              |
-| ローンチ時の構成                         | 約 1 PB、約 400 ノード、15 ラック、3 DC、総帯域 15 Gbps    | 2006        | 同上              |
+| 指標                                     | 値                                                         | 時点        | 出典                      |
+| ---------------------------------------- | ---------------------------------------------------------- | ----------- | ------------------------- |
+| 保存オブジェクト数                       | 500 兆超                                                   | 2026-03     | AWS 20 周年ブログ         |
+| リクエスト                               | 毎秒 2 億超                                                | 2026-03     | 同上                      |
+| 保存量                                   | 数百 EB                                                    | 2026-03     | 同上                      |
+| 提供範囲                                 | 40 リージョン / 127 AZ                                     | 2026-12     | AWS Global Infrastructure |
+| 最大オブジェクトサイズ                   | 50 TB (ローンチ時 5 GB)                                    | 2025-12     | re:Invent 2025            |
+| 単価                                     | $0.15/GB → 2 セント強 (約 85% 低下)                        | 2006 → 2026 | AWS 20 周年ブログ         |
+| Intelligent-Tiering による顧客の累計削減 | $6B 超                                                     | 2026-03     | 同上                      |
+| S3 Vectors (2025 年 7〜12 月)            | 25 万超のインデックス、400 億超のベクトル、10 億超のクエリ | 2025        | 同上                      |
+| ローンチ時の構成                         | 約 1 PB、約 400 ノード、15 ラック、3 DC、総帯域 15 Gbps    | 2006        | 同上                      |
 
 参考として、AWS は S3 Express One Zone GA のプレスリリース (2023-11-28) で「350 兆オブジェクト超・平均毎秒 1 億リクエスト超」と公表している。毎秒 1 億リクエストは Pi Day 2022 の時点で既に出ており、「400 兆オブジェクト超」は 2024-12 が初出。2023-11 から 2026-03 (約 2 年 4 か月) でオブジェクト数が約 1.4 倍、リクエストが 2 倍になった計算で、成長は鈍っていない。
 
@@ -453,6 +453,7 @@ S3 は 2026 年時点で「オブジェクトストレージ製品」ではな�
 ## 参考文献
 
 - AWS, Twenty years of Amazon S3 and building what's next (2026-03-13): <https://aws.amazon.com/blogs/aws/twenty-years-of-amazon-s3-and-building-whats-next/>
+- AWS, Global Infrastructure (2026-12): <https://aws.amazon.com/about-aws/global-infrastructure/>
 - The Register, AWS S3 turns 20 and reaches hundreds of exabytes (2026-03-16): <https://www.theregister.com/off-prem/2026/03/16/aws-s3-turns-20-and-reaches-hundreds-of-exabytes/5219872>
 - heise, 20 Years of Amazon S3: The Golden Cage of the Cloud Era: <https://www.heise.de/en/opinion/20-Years-of-Amazon-S3-The-Golden-Cage-of-the-Cloud-Era-11210907.html>
 - ByteByteGo, How Amazon S3 Stores 350 Trillion Objects: <https://blog.bytebytego.com/p/how-amazon-s3-stores-350-trillion>

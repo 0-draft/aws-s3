@@ -320,7 +320,7 @@ e.g. my-cache--use1-az4--x-s3
 
 ### 6.1 Regions
 
-A bucket's Region is chosen at creation and cannot be changed afterward. Data does not leave that Region unless you explicitly replicate it. As of 2026-03, S3 runs in 39 Regions and 123 AZs (20th-anniversary post).
+A bucket's Region is chosen at creation and cannot be changed afterward. Data does not leave that Region unless you explicitly replicate it. As of 2026-03, S3 runs in 39 Regions and 123 AZs (20th-anniversary post). AWS opened the South America (Chile) Region, `sa-west-1`, on 2026-12-14 with S3 endpoints, and now counts 40 Regions and 127 AZs.
 
 ### 6.2 Two URL styles
 
@@ -773,6 +773,8 @@ A PUT goes the other way:
 - [Building and operating a pretty big storage system called S3 (All Things Distributed, 2023-07-27)](https://www.allthingsdistributed.com/2023/07/building-and-operating-a-pretty-big-storage-system.html)
 - [Using Lightweight Formal Methods to Validate a Key-Value Storage Node in Amazon S3 (SOSP 2021)](https://www.amazon.science/publications/using-lightweight-formal-methods-to-validate-a-key-value-storage-node-in-amazon-s3)
 - [Twenty years of Amazon S3 and building what's next (AWS News Blog, 2026-03)](https://aws.amazon.com/blogs/aws/twenty-years-of-amazon-s3-and-building-whats-next/)
+- [Now Open: AWS South America (Chile) Region (2026-12)](https://aws.amazon.com/blogs/infrastructure-sustainability/now-open-aws-south-america-chile-region/)
+- [AWS Global Infrastructure](https://aws.amazon.com/about-aws/global-infrastructure/)
 - [Celebrate Amazon S3's 17th birthday at AWS Pi Day 2023 (AWS News Blog, 2023-03-14)](https://aws.amazon.com/blogs/aws/celebrate-amazon-s3s-17th-birthday-at-aws-pi-day-2023/)
 - [Summary of the Amazon S3 Service Disruption in US-EAST-1 (2017)](https://aws.amazon.com/message/41926/)
 - [Amazon S3 increases the maximum object size to 50 TB (What's New, 2025-12)](https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-s3-maximum-object-size-50-tb/)

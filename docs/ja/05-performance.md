@@ -618,7 +618,7 @@ SSE-KMS を使う場合は、KMS キーポリシーにも `cloudfront.amazonaws.
 | 認証         | `CreateSession` によるセッションベース認証 (一時クレデンシャルは 5 分で失効、SDK が自動更新)                                          |
 | 追記         | 既存オブジェクト末尾への append (2024 年 11 月〜。`--write-offset-bytes`)                                                             |
 | rename       | `RenameObject` で原子的 rename (2025 年 6 月〜)                                                                                       |
-| リージョン   | 2026 年 9 月に 7 リージョン追加で計 15 リージョン                                                                                     |
+| リージョン   | 2026 年 12 月時点で 25 リージョン (9 月に 7、2026-12-14 に 6 を追加)                                                                  |
 
 ### 11.2 2025 年 4 月の値下げ (us-east-1)
 
@@ -812,6 +812,8 @@ s5cmd run cmds.txt
 - [Announcing up to 85% price reductions for Amazon S3 Express One Zone](https://aws.amazon.com/blogs/aws/up-to-85-price-reductions-for-amazon-s3-express-one-zone/)
 - [S3 Express One Zone atomic renaming (2025-06)](https://aws.amazon.com/about-aws/whats-new/2025/06/amazon-s3-express-one-zone-atomic-renaming-objects-api/)
 - [S3 Express One Zone now available in 7 additional Regions (2026-09)](https://aws.amazon.com/about-aws/whats-new/2026/09/s3-express-one-zone-7-regions/)
+- [S3 Express One Zone in 6 additional Regions (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/s3-express-one-zone-6-additional-regions/)
+- [Directory bucket Regions, Availability Zones and endpoints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-Endpoints.html)
 - [Multi-Region Access Points in Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPoints.html)
 - [S3 Storage Lens adds performance metrics (2025-12)](https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-s3-storage-lens-performance-metrics-prefixes-export-tables/)
 - [Amazon S3 server access logs to CloudWatch Logs and S3 Tables (2026-06)](https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-s3-cloudwatch-logs-tables/)

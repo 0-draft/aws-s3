@@ -618,7 +618,7 @@ When using SSE-KMS, the KMS key policy must also allow `kms:Decrypt` for `cloudf
 | Authentication | Session-based auth via `CreateSession` (temporary credentials expire after 5 minutes; the SDK refreshes them automatically)                                         |
 | Append         | Append to the end of existing objects (since November 2024; `--write-offset-bytes`)                                                                                 |
 | Rename         | Atomic rename with `RenameObject` (since June 2025)                                                                                                                 |
-| Regions        | 15 Regions total after 7 were added in September 2026                                                                                                               |
+| Regions        | 25 Regions as of December 2026 (7 added in September, 6 more on 2026-12-14)                                                                                         |
 
 ### 11.2 April 2025 price reduction (us-east-1)
 
@@ -812,6 +812,8 @@ A large gap between `FirstByteLatency` (from S3 receiving the request to returni
 - [Announcing up to 85% price reductions for Amazon S3 Express One Zone](https://aws.amazon.com/blogs/aws/up-to-85-price-reductions-for-amazon-s3-express-one-zone/)
 - [S3 Express One Zone atomic renaming (2025-06)](https://aws.amazon.com/about-aws/whats-new/2025/06/amazon-s3-express-one-zone-atomic-renaming-objects-api/)
 - [S3 Express One Zone now available in 7 additional Regions (2026-09)](https://aws.amazon.com/about-aws/whats-new/2026/09/s3-express-one-zone-7-regions/)
+- [S3 Express One Zone in 6 additional Regions (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/s3-express-one-zone-6-additional-regions/)
+- [Directory bucket Regions, Availability Zones and endpoints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-Endpoints.html)
 - [Multi-Region Access Points in Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPoints.html)
 - [S3 Storage Lens adds performance metrics (2025-12)](https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-s3-storage-lens-performance-metrics-prefixes-export-tables/)
 - [Amazon S3 server access logs to CloudWatch Logs and S3 Tables (2026-06)](https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-s3-cloudwatch-logs-tables/)

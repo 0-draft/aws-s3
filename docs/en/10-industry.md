@@ -167,7 +167,7 @@ xychart-beta
 | Stored objects                                       | More than 500 trillion                                                               | 2026-03     | AWS 20th-anniversary blog |
 | Requests                                             | More than 200 million per second                                                     | 2026-03     | Same as above             |
 | Stored data                                          | Hundreds of EB                                                                       | 2026-03     | Same as above             |
-| Footprint                                            | 39 Regions / 123 AZs                                                                 | 2026-03     | Same as above             |
+| Footprint                                            | 40 Regions / 127 AZs                                                                 | 2026-12     | AWS Global Infrastructure |
 | Maximum object size                                  | 50 TB (5 GB at launch)                                                               | 2025-12     | re:Invent 2025            |
 | Unit price                                           | $0.15/GB → just over 2 cents (about 85% lower)                                       | 2006 → 2026 | AWS 20th-anniversary blog |
 | Cumulative customer savings from Intelligent-Tiering | More than $6B                                                                        | 2026-03     | Same as above             |
@@ -453,6 +453,7 @@ At the same time, S3's weakness is clear, and it lies not in technology but in i
 ## References
 
 - AWS, Twenty years of Amazon S3 and building what's next (2026-03-13): <https://aws.amazon.com/blogs/aws/twenty-years-of-amazon-s3-and-building-whats-next/>
+- AWS, Global Infrastructure (2026-12): <https://aws.amazon.com/about-aws/global-infrastructure/>
 - The Register, AWS S3 turns 20 and reaches hundreds of exabytes (2026-03-16): <https://www.theregister.com/off-prem/2026/03/16/aws-s3-turns-20-and-reaches-hundreds-of-exabytes/5219872>
 - heise, 20 Years of Amazon S3: The Golden Cage of the Cloud Era: <https://www.heise.de/en/opinion/20-Years-of-Amazon-S3-The-Golden-Cage-of-the-Cloud-Era-11210907.html>
 - ByteByteGo, How Amazon S3 Stores 350 Trillion Objects: <https://blog.bytebytego.com/p/how-amazon-s3-stores-350-trillion>
