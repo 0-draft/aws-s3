@@ -66,14 +66,14 @@ S3 は **2006-03-14** (Pi Day) に米国で一般提供された、AWS で最初
 
 20 周年記事 (2026-03-13 公開) によると、ローンチ時の S3 は次の規模だった。
 
-| 項目                   | 2006 年ローンチ時                            | 2026 年                                                   |
-| ---------------------- | -------------------------------------------- | --------------------------------------------------------- |
-| 総容量                 | 約 1 PB                                      | 数百 EB (hundreds of exabytes)                            |
-| ストレージノード       | 約 400 ノード / 15 ラック / 3 データセンター | 公表値なし (数千万台規模の HDD とされる)                  |
-| 総帯域                 | 15 Gbps                                      | ピーク約 1 PB/s とされる (後述、出典注意)                 |
-| 最大オブジェクトサイズ | 5 GB                                         | 50 TB (10,000 倍)                                         |
-| ストレージ単価         | 15 セント / GB-月                            | 2 セント強 / GB-月 (約 85% 減)                            |
-| 規模                   | —                                            | 500 兆超オブジェクト、2 億 req/s 超、39 リージョン 123 AZ |
+| 項目                   | 2006 年ローンチ時                            | 2026 年                                                             |
+| ---------------------- | -------------------------------------------- | ------------------------------------------------------------------- |
+| 総容量                 | 約 1 PB                                      | 数百 EB (hundreds of exabytes)                                      |
+| ストレージノード       | 約 400 ノード / 15 ラック / 3 データセンター | 公表値なし (数千万台規模の HDD とされる)                            |
+| 総帯域                 | 15 Gbps                                      | ピーク約 1 PB/s とされる (後述、出典注意)                           |
+| 最大オブジェクトサイズ | 5 GB                                         | 50 TB (10,000 倍)                                                   |
+| ストレージ単価         | 15 セント / GB-月                            | 2 セント強 / GB-月 (約 85% 減)                                      |
+| 規模                   | —                                            | 500 兆超オブジェクト、2 億 req/s 超、39 リージョン 123 AZ (2026-03) |
 
 ### 2.2 主要マイルストーン
 
@@ -320,7 +320,7 @@ base-name--zoneid--x-s3
 
 ### 6.1 リージョン
 
-バケットは作成時にリージョンを決め、以後変更できない。データは明示的にレプリケーションしない限りそのリージョンから出ない。2026-03 時点で S3 は 39 リージョン 123 AZ で稼働 (20 周年記事)。
+バケットは作成時にリージョンを決め、以後変更できない。データは明示的にレプリケーションしない限りそのリージョンから出ない。2026-03 時点で S3 は 39 リージョン 123 AZ で稼働 (20 周年記事)。2026-12-14 に南米 (チリ) リージョン `sa-west-1` が開設され、S3 エンドポイントも使える。2026-12-24 時点で AWS が公表している合計は 40 リージョン 127 AZ。
 
 ### 6.2 URL の 2 方式
 
@@ -359,7 +359,7 @@ virtual-hosted が推奨される理由は、バケット名が DNS ホスト名
 
 ### 7.1 HTTP 動詞と操作
 
-S3 の API は HTTP の動詞にほぼ素直にマッピングされている。
+S3 の API は HTTP の動詞にほぼ素直にマッピングされている。古い SOAP API はもう使えず、User Guide の履歴では 2026-11-12 にサポート終了となっている ([ドキュメント履歴](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WhatsNew.html))。
 
 | HTTP                     | 対象                                          | 主な操作                                                                       |
 | ------------------------ | --------------------------------------------- | ------------------------------------------------------------------------------ |
@@ -773,6 +773,8 @@ PUT の場合は逆向きで、
 - [Building and operating a pretty big storage system called S3 (All Things Distributed, 2023-07-27)](https://www.allthingsdistributed.com/2023/07/building-and-operating-a-pretty-big-storage-system.html)
 - [Using Lightweight Formal Methods to Validate a Key-Value Storage Node in Amazon S3 (SOSP 2021)](https://www.amazon.science/publications/using-lightweight-formal-methods-to-validate-a-key-value-storage-node-in-amazon-s3)
 - [Twenty years of Amazon S3 and building what's next (AWS News Blog, 2026-03)](https://aws.amazon.com/blogs/aws/twenty-years-of-amazon-s3-and-building-whats-next/)
+- [Now Open: AWS South America (Chile) Region (2026-12)](https://aws.amazon.com/blogs/infrastructure-sustainability/now-open-aws-south-america-chile-region/)
+- [AWS Global Infrastructure](https://aws.amazon.com/about-aws/global-infrastructure/)
 - [Celebrate Amazon S3's 17th birthday at AWS Pi Day 2023 (AWS News Blog, 2023-03-14)](https://aws.amazon.com/blogs/aws/celebrate-amazon-s3s-17th-birthday-at-aws-pi-day-2023/)
 - [Summary of the Amazon S3 Service Disruption in US-EAST-1 (2017)](https://aws.amazon.com/message/41926/)
 - [Amazon S3 increases the maximum object size to 50 TB (What's New, 2025-12)](https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-s3-maximum-object-size-50-tb/)

@@ -884,6 +884,45 @@
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/10/amazon-s3-tables-table-bucket-increase"
   },
   {
+    "date": "2026-11-04",
+    "title": {
+      "en": "Managed Hive-to-Iceberg migration for S3 Tables",
+      "ja": "S3 Tables の Hive → Iceberg マネージド移行"
+    },
+    "description": {
+      "en": "S3 Tables validates, converts and copies Glue-registered Hive tables in Parquet while the source stays in use. You pay for the data copied.",
+      "ja": "Glue 登録の Parquet 形式 Hive テーブルを、元テーブルを使い続けたまま検証・変換・コピーする。課金はコピーしたデータ分。"
+    },
+    "category": "data",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-managed-migration-hive-to-iceberg/"
+  },
+  {
+    "date": "2026-11-10",
+    "title": {
+      "en": "S3 Tables server access logging",
+      "ja": "S3 Tables のサーバーアクセスログ"
+    },
+    "description": {
+      "en": "Requests to a table bucket are logged to a general purpose bucket, with the table name and namespace in each record.",
+      "ja": "テーブルバケットへのリクエストを汎用バケットに記録。各レコードにテーブル名と名前空間が入る。"
+    },
+    "category": "security",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-server-access-logging/"
+  },
+  {
+    "date": "2026-11-12",
+    "title": {
+      "en": "SOAP API support ends",
+      "ja": "SOAP API のサポート終了"
+    },
+    "description": {
+      "en": "The SOAP API is discontinued. Use the REST API or the SDKs.",
+      "ja": "SOAP API が廃止。REST API か SDK を使う。"
+    },
+    "category": "security",
+    "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WhatsNew.html"
+  },
+  {
     "date": "2026-11-16",
     "title": {
       "en": "S3 Vectors hybrid search",
@@ -1038,5 +1077,31 @@
     },
     "category": "security",
     "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-vectors-server-access-logging/"
+  },
+  {
+    "date": "2026-12-14",
+    "title": {
+      "en": "Express One Zone reaches 25 Regions",
+      "ja": "Express One Zone が 25 リージョンに"
+    },
+    "description": {
+      "en": "Six more Regions, after seven in September and four in October.",
+      "ja": "9 月の 7、10 月の 4 に続き、6 リージョンを追加。"
+    },
+    "category": "performance",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/s3-express-one-zone-6-additional-regions/"
+  },
+  {
+    "date": "2026-12-17",
+    "title": {
+      "en": "Field selection for server access logs",
+      "ja": "サーバーアクセスログのフィールド選択"
+    },
+    "description": {
+      "en": "Deliveries through CloudWatch vended logs can drop optional fields; 11 fields stay mandatory.",
+      "ja": "CloudWatch の vended logs 経由の配信で任意フィールドを省ける。11 フィールドは必須。"
+    },
+    "category": "security",
+    "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-server-access-logs-field-selection-cloudwatch"
   }
 ]

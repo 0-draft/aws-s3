@@ -104,9 +104,9 @@
     },
     {
       "label": { "en": "Footprint", "ja": "提供範囲" },
-      "value": "123 AZs / 39 Regions",
+      "value": "127 AZs / 40 Regions",
       "year": 2026,
-      "source": "https://aws.amazon.com/blogs/aws/twenty-years-of-amazon-s3-and-building-whats-next/"
+      "source": "https://aws.amazon.com/about-aws/global-infrastructure/"
     },
     {
       "label": { "en": "Maximum object size", "ja": "最大オブジェクトサイズ" },

@@ -655,15 +655,15 @@ Before RCPs, you had to write the same Deny statement in every bucket policy. RC
 
 ### 10.1 Server access logs vs CloudTrail data events
 
-| Item               | S3 server access logs                                                                                               | CloudTrail data events                                                                 |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Pricing            | Log delivery itself is free (storage charges only)                                                                  | Charged per 100,000 data events                                                        |
-| Delivery guarantee | Best effort (logs may be missing or delayed)                                                                        | Highly reliable (usually within about 5 minutes)                                       |
-| Format             | Space-delimited text                                                                                                | JSON                                                                                   |
-| What is recorded   | Authentication failures, anonymous access, lifecycle transitions, HTTP status, `aclRequired`, TLS version, and more | IAM principal details, request parameters, `tlsDetails`, organization-wide aggregation |
-| Granularity        | Per bucket                                                                                                          | Advanced event selectors specify bucket / prefix / read or write type                  |
-| Destination        | A separate bucket in the same Region, owned by the same account, is recommended                                     | S3 / CloudWatch Logs / CloudTrail Lake                                                 |
-| Main use           | Low-cost analysis of high-volume access, billing investigations                                                     | Security auditing, forensics, detection                                                |
+| Item               | S3 server access logs                                                                                                                                                 | CloudTrail data events                                                                 |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Pricing            | Log delivery itself is free (storage charges only)                                                                                                                    | Charged per 100,000 data events                                                        |
+| Delivery guarantee | Best effort (logs may be missing or delayed)                                                                                                                          | Highly reliable (usually within about 5 minutes)                                       |
+| Format             | Space-delimited text                                                                                                                                                  | JSON                                                                                   |
+| What is recorded   | Authentication failures, anonymous access, lifecycle transitions, HTTP status, `aclRequired`, TLS version, and more                                                   | IAM principal details, request parameters, `tlsDetails`, organization-wide aggregation |
+| Granularity        | Per bucket                                                                                                                                                            | Advanced event selectors specify bucket / prefix / read or write type                  |
+| Destination        | A separate bucket in the same Region, owned by the same account, is recommended. Also CloudWatch Logs, S3 (JSON / Parquet) or Firehose through CloudWatch vended logs | S3 / CloudWatch Logs / CloudTrail Lake                                                 |
+| Main use           | Low-cost analysis of high-volume access, billing investigations                                                                                                       | Security auditing, forensics, detection                                                |
 
 ```bash
 # CloudTrail: record only write data events for a specific bucket
@@ -689,6 +689,8 @@ aws s3api put-bucket-logging --bucket amzn-s3-demo-bucket \
     }
   }'
 ```
+
+Deliveries through CloudWatch vended logs can leave out optional fields (since 2026-12-17). List every field you want in `--record-fields`; 11 fields, including `requester`, `operation`, `key_name` and `http_status`, are mandatory. `remote_ip` is optional, so keep it if you investigate access by source address. The setting applies per delivery and does not change records already delivered. AWS said the rollout to all Regions would take a few weeks. Table buckets also support server access logging, delivered to a general purpose bucket (since 2026-11-10).
 
 Do not use the monitored bucket itself as the log destination, because that creates an infinite loop. On the log destination bucket, use the bucket policy to allow writes from the `logging.s3.amazonaws.com` service principal (the recommended method once ACLs are disabled).
 
@@ -1370,6 +1372,10 @@ In RCPs, `Principal` must be `"*"`, and `Effect` is normally Deny (you cannot wr
 - [Cross-region enabled AWS services (AWS PrivateLink Guide)](https://docs.aws.amazon.com/vpc/latest/privatelink/aws-services-cross-region-privatelink-support.html)
 - [Building a data perimeter on AWS (whitepaper)](https://docs.aws.amazon.com/whitepapers/latest/building-a-data-perimeter-on-aws/perimeter-overview.html)
 - [Logging options for Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/logging-with-S3.html)
+- [Delivering server access logs to CloudWatch Logs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-enabling.html)
+- [Server access log format in CloudWatch Logs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/sal-cw-log-format.html)
+- [S3 server access logs field selection (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-server-access-logs-field-selection-cloudwatch)
+- [S3 Tables server access logging (2026-11)](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-tables-server-access-logging/)
 - [GuardDuty S3 Protection](https://docs.aws.amazon.com/guardduty/latest/ug/s3-protection.html)
 - [How does Malware Protection for S3 work?](https://docs.aws.amazon.com/guardduty/latest/ug/how-malware-protection-for-s3-gdu-works.html)
 - [Using tag-based access control (TBAC) with Malware Protection for S3](https://docs.aws.amazon.com/guardduty/latest/ug/tag-based-access-s3-malware-protection.html)

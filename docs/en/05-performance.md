@@ -618,7 +618,7 @@ When using SSE-KMS, the KMS key policy must also allow `kms:Decrypt` for `cloudf
 | Authentication | Session-based auth via `CreateSession` (temporary credentials expire after 5 minutes; the SDK refreshes them automatically)                                         |
 | Append         | Append to the end of existing objects (since November 2024; `--write-offset-bytes`)                                                                                 |
 | Rename         | Atomic rename with `RenameObject` (since June 2025)                                                                                                                 |
-| Regions        | 15 Regions total after 7 were added in September 2026                                                                                                               |
+| Regions        | 25 Regions as of December 2026 (7 added in September, 4 on 2026-10-12, 6 on 2026-12-14)                                                                             |
 
 ### 11.2 April 2025 price reduction (us-east-1)
 
@@ -741,13 +741,13 @@ s5cmd run cmds.txt
 
 ## 14. Observability and troubleshooting
 
-| Tool                                          | What to look at                                                                                                                                                                            |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| CloudWatch request metrics (paid, per filter) | `AllRequests`, `4xxErrors`, `5xxErrors`, `FirstByteLatency`, `TotalRequestLatency`, `BytesDownloaded`                                                                                      |
-| S3 Storage Lens advanced metrics              | 503 error counts, request origins, the **performance metrics** added in December 2025 (access patterns, cross-Region requests, object access counts), analysis across billions of prefixes |
-| Server access logs                            | `Turn-Around Time`, `Total Time`, HTTP status, key. Source Region information since February 2026; delivery to CloudWatch Logs / S3 Tables since June 2026                                 |
-| CloudTrail data events                        | Who called what (more for auditing than performance analysis)                                                                                                                              |
-| SDK metrics / logs                            | Retry counts, latency distribution                                                                                                                                                         |
+| Tool                                          | What to look at                                                                                                                                                                                                      |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CloudWatch request metrics (paid, per filter) | `AllRequests`, `4xxErrors`, `5xxErrors`, `FirstByteLatency`, `TotalRequestLatency`, `BytesDownloaded`                                                                                                                |
+| S3 Storage Lens advanced metrics              | 503 error counts, request origins, the **performance metrics** added in December 2025 (access patterns, cross-Region requests, object access counts), analysis across billions of prefixes                           |
+| Server access logs                            | `Turn-Around Time`, `Total Time`, HTTP status, key. Source Region information since February 2026; delivery to CloudWatch Logs / S3 Tables since June 2026, with a choice of fields per delivery since December 2026 |
+| CloudTrail data events                        | Who called what (more for auditing than performance analysis)                                                                                                                                                        |
+| SDK metrics / logs                            | Retry counts, latency distribution                                                                                                                                                                                   |
 
 A large gap between `FirstByteLatency` (from S3 receiving the request to returning the first byte) and `TotalRequestLatency` → the network or client-side receiving is slow. High `FirstByteLatency` itself → suspect the S3 side (or throttling).
 
@@ -812,9 +812,13 @@ A large gap between `FirstByteLatency` (from S3 receiving the request to returni
 - [Announcing up to 85% price reductions for Amazon S3 Express One Zone](https://aws.amazon.com/blogs/aws/up-to-85-price-reductions-for-amazon-s3-express-one-zone/)
 - [S3 Express One Zone atomic renaming (2025-06)](https://aws.amazon.com/about-aws/whats-new/2025/06/amazon-s3-express-one-zone-atomic-renaming-objects-api/)
 - [S3 Express One Zone now available in 7 additional Regions (2026-09)](https://aws.amazon.com/about-aws/whats-new/2026/09/s3-express-one-zone-7-regions/)
+- [S3 Express One Zone in 4 additional Regions (2026-10)](https://aws.amazon.com/about-aws/whats-new/2026/10/s3-express-one-zone-4-additional-regions/)
+- [S3 Express One Zone in 6 additional Regions (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/s3-express-one-zone-6-additional-regions/)
+- [Directory bucket Regions, Availability Zones and endpoints](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-Endpoints.html)
 - [Multi-Region Access Points in Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPoints.html)
 - [S3 Storage Lens adds performance metrics (2025-12)](https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-s3-storage-lens-performance-metrics-prefixes-export-tables/)
 - [Amazon S3 server access logs to CloudWatch Logs and S3 Tables (2026-06)](https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-s3-cloudwatch-logs-tables/)
+- [S3 server access logs field selection (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-server-access-logs-field-selection-cloudwatch)
 - [Amazon EC2 instance network bandwidth](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-network-bandwidth.html)
 - [MinIO warp](https://github.com/minio/warp)
 - [s5cmd](https://github.com/peak/s5cmd)
