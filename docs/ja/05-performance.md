@@ -741,13 +741,13 @@ s5cmd run cmds.txt
 
 ## 14. 観測とトラブルシュート
 
-| 道具                                                 | 見るもの                                                                                                                                                                      |
-| ---------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CloudWatch リクエストメトリクス (有料、フィルタ単位) | `AllRequests`、`4xxErrors`、`5xxErrors`、`FirstByteLatency`、`TotalRequestLatency`、`BytesDownloaded`                                                                         |
-| S3 Storage Lens 高度なメトリクス                     | 503 エラー数、リクエストの発信元、2025 年 12 月追加の **パフォーマンスメトリクス** (アクセスパターン、クロスリージョン要求、オブジェクトアクセス数)、数十億プレフィックス分析 |
-| サーバーアクセスログ                                 | `Turn-Around Time`、`Total Time`、HTTP ステータス、キー。2026 年 2 月から送信元リージョン情報、2026 年 6 月から CloudWatch Logs / S3 Tables への配信                          |
-| CloudTrail データイベント                            | 誰が何を呼んだか (性能分析よりは監査)                                                                                                                                         |
-| SDK のメトリクス / ログ                              | リトライ回数、レイテンシ分布                                                                                                                                                  |
+| 道具                                                 | 見るもの                                                                                                                                                                                                                     |
+| ---------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CloudWatch リクエストメトリクス (有料、フィルタ単位) | `AllRequests`、`4xxErrors`、`5xxErrors`、`FirstByteLatency`、`TotalRequestLatency`、`BytesDownloaded`                                                                                                                        |
+| S3 Storage Lens 高度なメトリクス                     | 503 エラー数、リクエストの発信元、2025 年 12 月追加の **パフォーマンスメトリクス** (アクセスパターン、クロスリージョン要求、オブジェクトアクセス数)、数十億プレフィックス分析                                                |
+| サーバーアクセスログ                                 | `Turn-Around Time`、`Total Time`、HTTP ステータス、キー。2026 年 2 月から送信元リージョン情報、2026 年 6 月から CloudWatch Logs / S3 Tables への配信、2026 年 12 月からフィールド選択 (CloudWatch Logs 経由のみ、順次展開中) |
+| CloudTrail データイベント                            | 誰が何を呼んだか (性能分析よりは監査)                                                                                                                                                                                        |
+| SDK のメトリクス / ログ                              | リトライ回数、レイテンシ分布                                                                                                                                                                                                 |
 
 `FirstByteLatency` (S3 がリクエストを受けて最初のバイトを返すまで) と `TotalRequestLatency` の差が大きい → ネットワークかクライアント側の受信が遅い。`FirstByteLatency` 自体が高い → S3 側 (またはスロットリング) を疑う。
 
@@ -812,9 +812,11 @@ s5cmd run cmds.txt
 - [Announcing up to 85% price reductions for Amazon S3 Express One Zone](https://aws.amazon.com/blogs/aws/up-to-85-price-reductions-for-amazon-s3-express-one-zone/)
 - [S3 Express One Zone atomic renaming (2025-06)](https://aws.amazon.com/about-aws/whats-new/2025/06/amazon-s3-express-one-zone-atomic-renaming-objects-api/)
 - [S3 Express One Zone now available in 7 additional Regions (2026-09)](https://aws.amazon.com/about-aws/whats-new/2026/09/s3-express-one-zone-7-regions/)
+- [S3 Express One Zone now available in 6 additional Regions (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/s3-express-one-zone-6-additional-regions/)
 - [Multi-Region Access Points in Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MultiRegionAccessPoints.html)
 - [S3 Storage Lens adds performance metrics (2025-12)](https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-s3-storage-lens-performance-metrics-prefixes-export-tables/)
 - [Amazon S3 server access logs to CloudWatch Logs and S3 Tables (2026-06)](https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-s3-cloudwatch-logs-tables/)
+- [Amazon S3 server access logs field selection through CloudWatch (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-server-access-logs-field-selection-cloudwatch/)
 - [Amazon EC2 instance network bandwidth](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-network-bandwidth.html)
 - [MinIO warp](https://github.com/minio/warp)
 - [s5cmd](https://github.com/peak/s5cmd)

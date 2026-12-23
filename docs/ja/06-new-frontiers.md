@@ -51,6 +51,7 @@ timeline
             : S3 Tables PutRows によるストリーミング取り込み
             : アップロード途中のマルチパートを GetPart で読める
     2026-12 : テーブルバケットあたり 100,000 テーブル
+            : Express One Zone が計 25 リージョンに
 ```
 
 ## 1. なぜ S3 はデータベース / レイクハウス / AI 基盤になろうとしているのか
@@ -110,15 +111,15 @@ Warfield は 2026-08 の寄稿「DuckDB and the changing physics of analytics」
 
 性能面の詳細は [05-performance](05-performance.md) の Express One Zone 節にある。ここでは「新しい S3 の形」として整理する。
 
-| 項目          | 内容                                                                                                                   |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| 発表          | 2023-11 (re:Invent 2023)                                                                                               |
-| 本質          | 単一 AZ、高性能ハードウェア、**ディレクトリバケット** という新バケット種別                                             |
-| 認証          | `CreateSession` で 5 分有効のセッションクレデンシャル                                                                  |
-| 性能          | 一貫した 1 桁 ms、バケットあたり最大 200 万 GET/s・20 万 PUT/s (既定は 20 万 / 10 万)                                  |
-| 2024 年の追加 | Lifecycle による有効期限、**append** (`PutObject` の `x-amz-write-offset-bytes`)、条件付き書き込み                     |
-| 2025 年の追加 | **価格改定 (2025-04)**、Access Points、タグ (ABAC、コスト配分)、**RenameObject (2025-06)**、AWS FIS での AZ 障害テスト |
-| 2026 年の追加 | S3 Inventory 対応 (2026-04)、7 リージョン追加で計 15 リージョン (2026-09)                                              |
+| 項目          | 内容                                                                                                                                           |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| 発表          | 2023-11 (re:Invent 2023)                                                                                                                       |
+| 本質          | 単一 AZ、高性能ハードウェア、**ディレクトリバケット** という新バケット種別                                                                     |
+| 認証          | `CreateSession` で 5 分有効のセッションクレデンシャル                                                                                          |
+| 性能          | 一貫した 1 桁 ms、バケットあたり最大 200 万 GET/s・20 万 PUT/s (既定は 20 万 / 10 万)                                                          |
+| 2024 年の追加 | Lifecycle による有効期限、**append** (`PutObject` の `x-amz-write-offset-bytes`)、条件付き書き込み                                             |
+| 2025 年の追加 | **価格改定 (2025-04)**、Access Points、タグ (ABAC、コスト配分)、**RenameObject (2025-06)**、AWS FIS での AZ 障害テスト                         |
+| 2026 年の追加 | S3 Inventory 対応 (2026-04)、7 リージョン追加で計 15 リージョン (2026-09)、大阪を含む 6 リージョン追加 (2026-12、AWS の発表で計 25 リージョン) |
 
 2025-04 の値下げ (us-east-1): ストレージ $0.16 → $0.11/GB-月、PUT $0.00113/1,000、GET $0.00003/1,000、アップロード $0.0032/GB、取得 $0.0006/GB。
 
@@ -253,22 +254,22 @@ aws s3tables put-table-bucket-storage-class \
 
 ### 3.5 年表 (S3 Tables)
 
-| 時期        | 出来事                                                                                                                                                                                                          |
-| ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2024-12     | 発表 (us-east-1 / us-east-2 / us-west-2 から)。Glue 統合はプレビュー                                                                                                                                            |
-| 2025-01〜06 | リージョン拡大: 3 → 32 リージョン (2025-01-17 に 8、03-04 に 11、03-21 に 14、03-31 に 15、04-08 に 19、05-07 に 30、06-25 に 32)                                                                               |
-| 2025-03     | SageMaker Lakehouse / AWS 分析サービス (Glue Data Catalog) との統合が GA (2025-03-13)                                                                                                                           |
-| 2025-07     | コンパクション料金を最大 90% 値下げ (2025-07-01 から有効)                                                                                                                                                       |
-| 2025-09     | S3 コンソールでテーブルのプレビュー                                                                                                                                                                             |
-| 2025-12     | Intelligent-Tiering ストレージクラス、テーブルのレプリケーション                                                                                                                                                |
-| 2026-02     | GovCloud (US) で提供                                                                                                                                                                                            |
-| 2026-05     | 台北、ニュージーランドで提供                                                                                                                                                                                    |
-| 2026-06     | S3 サーバーアクセスログを S3 Tables に配信可能に                                                                                                                                                                |
-| 2026-07     | Iceberg V3 の Variant 型                                                                                                                                                                                        |
-| 2026-09     | Iceberg V3 の全データ型 (geometry、geography、unknown、ナノ秒 timestamp、列のデフォルト値)                                                                                                                      |
-| 2026-10     | テーブルバケット上限をリージョンあたり 10 → 100 に                                                                                                                                                              |
-| 2026-11     | レプリカを書き込み可能なテーブルに昇格 (11-19)。Storage Lens が S3 Tables のメトリクスに対応 (11-29)。`PutRows` によるストリーミング取り込み: JSON / Avro の行をテーブルに直接書き、約 1 分でクエリ可能 (11-29) |
-| 2026-12     | Aurora PostgreSQL から S3 Tables への統合がプレビュー (12-02)。テーブルバケットあたり最大 100,000 テーブル、テーブルレプリケーションの CloudWatch メトリクス (12-08)                                            |
+| 時期        | 出来事                                                                                                                                                                                                                  |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2024-12     | 発表 (us-east-1 / us-east-2 / us-west-2 から)。Glue 統合はプレビュー                                                                                                                                                    |
+| 2025-01〜06 | リージョン拡大: 3 → 32 リージョン (2025-01-17 に 8、03-04 に 11、03-21 に 14、03-31 に 15、04-08 に 19、05-07 に 30、06-25 に 32)                                                                                       |
+| 2025-03     | SageMaker Lakehouse / AWS 分析サービス (Glue Data Catalog) との統合が GA (2025-03-13)                                                                                                                                   |
+| 2025-07     | コンパクション料金を最大 90% 値下げ (2025-07-01 から有効)                                                                                                                                                               |
+| 2025-09     | S3 コンソールでテーブルのプレビュー                                                                                                                                                                                     |
+| 2025-12     | Intelligent-Tiering ストレージクラス、テーブルのレプリケーション                                                                                                                                                        |
+| 2026-02     | GovCloud (US) で提供                                                                                                                                                                                                    |
+| 2026-05     | 台北、ニュージーランドで提供                                                                                                                                                                                            |
+| 2026-06     | S3 サーバーアクセスログを S3 Tables に配信可能に                                                                                                                                                                        |
+| 2026-07     | Iceberg V3 の Variant 型                                                                                                                                                                                                |
+| 2026-09     | Iceberg V3 の全データ型 (geometry、geography、unknown、ナノ秒 timestamp、列のデフォルト値)                                                                                                                              |
+| 2026-10     | テーブルバケット上限をリージョンあたり 10 → 100 に                                                                                                                                                                      |
+| 2026-11     | レプリカを書き込み可能なテーブルに昇格 (11-19)。Storage Lens が S3 Tables のメトリクスに対応 (11-29)。`PutRows` によるストリーミング取り込み: JSON / Avro の行をテーブルに直接書き、約 1 分でクエリ可能 (11-29)         |
+| 2026-12     | Aurora PostgreSQL から S3 Tables への統合がプレビュー (12-02)。テーブルバケットあたり最大 100,000 テーブル、テーブルレプリケーションの CloudWatch メトリクス (12-08)。`PutRows` が大阪を含む 9 リージョンに追加 (12-22) |
 
 Intelligent-Tiering の階層: 30 日連続アクセスなしで Infrequent Access (Frequent より 40% 安い)、90 日で Archive Instant Access (68% 安い。AWS の What's New の表現では Frequent Access 比)。
 
@@ -564,7 +565,7 @@ aws s3api put-object --bucket amzn-s3-demo-bucket --key state.json \
 | 09  | S3 Vectors メタデータ事前フィルタ (ENHANCED)、S3 Tables が全 Iceberg V3 型、Express One Zone 7 リージョン追加、ECS on EC2 で S3 Files                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | 10  | テーブルバケット上限 100 / リージョン                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | 11  | Access Grants のアカウント横断一覧、S3 Vectors ハイブリッド検索、プレフィックス単位のコスト配分、CloudTrail への PQ-TLS 鍵交換の記録と S3 Vectors / PrivateLink の PQ-TLS 対応、レプリケーションの除外指定と Multi-Region キー解決、S3 Tables レプリカの昇格、**プレフィックスあたり毎秒 11,000 GET/HEAD**、S3 Vectors のフィルタ可能メタデータ 40 KB、アクセスポイント経由の S3 と FSx 間のサーバー側コピー、**Intelligent-Tiering を既定ストレージクラスに**、S3 Tables `PutRows`、`GetPart`、S3 Metadata ライブインベントリ月額の撤廃、VPC 外のエージェントから S3 Files をマウント |
-| 12  | Aurora PostgreSQL から S3 Tables (プレビュー)、テーブルバケットあたり 100,000 テーブル、S3 Tables レプリケーションのメトリクス、S3 Vectors サーバーアクセスログ                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| 12  | Aurora PostgreSQL から S3 Tables (プレビュー)、テーブルバケットあたり 100,000 テーブル、S3 Tables レプリケーションのメトリクス、S3 Vectors サーバーアクセスログ、Express One Zone 6 リージョン追加、CloudWatch Logs 経由のサーバーアクセスログのフィールド選択、S3 Tables `PutRows` 9 リージョン追加、AWS European Sovereign Cloud で S3 Files                                                                                                                                                                                                                                         |
 
 (網羅は目指したが、What's New の全件を機械的に確認したわけではない。漏れがありうる。)
 
@@ -661,6 +662,7 @@ flowchart TB
 - [Aurora PostgreSQL integration with S3 Tables, preview (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-s3-tables-preview/)
 - [S3 Tables up to 100,000 tables per table bucket (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/s3-tables-100k-per-bucket/)
 - [S3 Tables CloudWatch metrics for table replication (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/s3-tables-cloudwatch-metrics/)
+- [S3 Tables PutRows in 9 additional Regions (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-tables-direct-streaming-ingestion-additional-regions/)
 - [S3 Metadata removes the monthly fee for live inventory tables (2026-11)](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-metadata-removes-monthly-fee-live-inventory-tables/)
 - [S3 Vectors hybrid search (2026-11)](https://aws.amazon.com/about-aws/whats-new/2026/11/s3-vectors-hybrid-search/)
 - [S3 Vectors 40 KB filterable metadata per vector (2026-11)](https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-vectors-raises-filterable-metadata-40kb-per-vector/)
@@ -673,10 +675,12 @@ flowchart TB
 - [Announcing Amazon S3 Files (2026-04)](https://aws.amazon.com/about-aws/whats-new/2026/04/amazon-s3-files/)
 - [AWS Lambda can mount S3 buckets with S3 Files (2026-04)](https://aws.amazon.com/about-aws/whats-new/2026/04/aws-lambda-amazon-s3/)
 - [Amazon ECS extends S3 Files support to EC2 (2026-09)](https://aws.amazon.com/about-aws/whats-new/2026/09/amazon-ecs-s3-files-ec2/)
+- [S3 Files in the AWS European Sovereign Cloud (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-files-european-sovereign-cloud/)
 - [Announcing up to 85% price reductions for S3 Express One Zone](https://aws.amazon.com/blogs/aws/up-to-85-price-reductions-for-amazon-s3-express-one-zone/)
 - [S3 Express One Zone atomic renaming (2025-06)](https://aws.amazon.com/about-aws/whats-new/2025/06/amazon-s3-express-one-zone-atomic-renaming-objects-api/)
 - [S3 Express One Zone supports S3 Inventory (2026-04)](https://aws.amazon.com/about-aws/whats-new/2026/04/s3-express-one-zone-supports-s3-inventory/)
 - [S3 Express One Zone in 7 additional Regions (2026-09)](https://aws.amazon.com/about-aws/whats-new/2026/09/s3-express-one-zone-7-regions/)
+- [S3 Express One Zone in 6 additional Regions (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/s3-express-one-zone-6-additional-regions/)
 - [Amazon S3 now supports conditional writes (2024-08)](https://aws.amazon.com/about-aws/whats-new/2024/08/amazon-s3-conditional-writes/)
 - [Amazon S3 adds new functionality for conditional writes (2024-11)](https://aws.amazon.com/about-aws/whats-new/2024/11/amazon-s3-functionality-conditional-writes/)
 - [Enforcement of conditional write operations (2024-11)](https://aws.amazon.com/about-aws/whats-new/2024/11/amazon-s3-enforcement-conditional-write-operations-general-purpose-buckets/)
@@ -694,6 +698,7 @@ flowchart TB
 - [S3 removes 30-day minimum for IA transitions (2026-07)](https://aws.amazon.com/about-aws/whats-new/2026/07/s3-removes-30-day-transitions-standard-ia-one-zone-ia/)
 - [S3 server access logs source region (2026-02)](https://aws.amazon.com/about-aws/whats-new/2026/02/amazon-s3-source-region-information/)
 - [S3 server access logs to CloudWatch Logs and S3 Tables (2026-06)](https://aws.amazon.com/about-aws/whats-new/2026/06/amazon-s3-cloudwatch-logs-tables/)
+- [S3 server access logs field selection through CloudWatch (2026-12)](https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-server-access-logs-field-selection-cloudwatch/)
 - [S3 Event Notifications system-generated tags (2026-07)](https://aws.amazon.com/about-aws/whats-new/2026/07/amazon-s3-event-notifications-system-generated-tags/)
 - [Data Engineering Podcast: S3 Tables and Vectors (Andy Warfield)](https://www.dataengineeringpodcast.com/episodepage/s3-tables-and-vectors-episode-475)
 - [Amazon S3 expands capabilities with managed Apache Iceberg tables (press release, 2024-12-03; "more than 400 trillion objects")](https://press.aboutamazon.com/2024/12/amazon-s3-expands-capabilities-with-managed-apache-iceberg-tables-for-faster-data-lake-analytics-and-automatic-metadata-generation-to-simplify-data-discovery-and-understanding)
